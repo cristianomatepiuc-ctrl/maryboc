@@ -1757,7 +1757,7 @@
         onEnter: () => {
           gsap.to({ v: 0 }, {
             v: 500,
-            duration: 2.2,
+            duration: 0.8,
             ease: 'power2.out',
             onUpdate: function () {
               s2count.textContent = Math.round(this.targets()[0].v);
@@ -1863,7 +1863,7 @@
             const span = el.querySelector('span');
             gsap.to({ v: 0 }, {
               v: target,
-              duration: 1.8,
+              duration: 0.7,
               ease: 'power2.out',
               onUpdate: function () { span.textContent = Math.round(this.targets()[0].v); }
             });
@@ -1938,7 +1938,7 @@
           const priceNum = document.getElementById('s6-price-num');
           gsap.to({ v: 0 }, {
             v: 399,
-            duration: 1.8,
+            duration: 0.7,
             ease: 'power2.out',
             onUpdate: function () { priceNum.textContent = Math.round(this.targets()[0].v); }
           });

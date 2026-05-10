@@ -474,7 +474,7 @@
       const target = parseFloat(el.dataset.cnt);
       const suf = el.dataset.suf || '';
       const isFloat = !Number.isInteger(target);
-      const dur = 1500;
+      const dur = 600;
       const start = performance.now();
       function tick(t) {
         const p = Math.min(1, (t - start) / dur);
