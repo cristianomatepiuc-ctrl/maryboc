@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Despre Mary Boc — Academie de Tunsori</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="assets/mary.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Jost', system-ui, sans-serif; background: #F7F5F1; color: #3A2E26; -webkit-font-smoothing: antialiased; }
+    body::after { content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.18; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"); }
+    .snav { height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 3rem; border-bottom: 1px solid #D6CEBC; background: #F7F5F1; position: sticky; top: 0; z-index: 100; }
+    .nlogo { text-decoration: none; }
+    .nlogo-name { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.2rem; letter-spacing: 0.07em; text-transform: uppercase; color: #1A1612; line-height: 1; }
+    .nlogo-sub { display: block; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: #7A6858; margin-top: 3px; }
+    .nlinks { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+    .nlinks a { font-family: 'Jost', sans-serif; font-weight: 400; font-size: 0.82rem; letter-spacing: 0.06em; color: #3A2E26; text-decoration: none; transition: color 0.2s; }
+    .nlinks a:hover, .nlinks a.active { color: #7D5A3C; }
+    .ncta { font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: #F7F5F1; background: #7D5A3C; border: 1.5px solid #7D5A3C; padding: 0.6rem 1.5rem; text-decoration: none; transition: background 0.2s, color 0.2s; }
+    .ncta:hover { background: transparent; color: #7D5A3C; }
+    .slabel { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.75rem; }
+    .snum { font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; color: #7D5A3C; font-weight: 400; min-width: 20px; }
+    .sline { flex: 0 0 36px; height: 1px; background: #D6CEBC; }
+    .stxt { font-family: 'Jost', sans-serif; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #7A6858; }
+    .dxl { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(3rem, 5.5vw, 5rem); font-weight: 600; line-height: 0.96; letter-spacing: -0.02em; color: #1A1612; }
+    .dxl em { font-style: italic; font-weight: 400; }
+    .dlg { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 600; line-height: 1.07; letter-spacing: -0.02em; color: #1A1612; }
+    .dlg em { font-style: italic; font-weight: 400; }
+    .dq { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.45; color: #1A1612; }
+    .body { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 1rem; line-height: 1.8; color: #4A3828; }
+    .btn { display: inline-flex; align-items: center; gap: 0.6rem; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; background: #7D5A3C; color: #F7F5F1; border: 1.5px solid #7D5A3C; padding: 0.875rem 2rem; text-decoration: none; transition: background 0.22s, color 0.22s; }
+    .btn:hover { background: transparent; color: #7D5A3C; }
+    .btn-inv { display: inline-flex; align-items: center; gap: 0.6rem; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; background: transparent; color: rgba(255,255,255,0.88); border: 1.5px solid rgba(255,255,255,0.28); padding: 0.875rem 2rem; text-decoration: none; transition: background 0.22s, border-color 0.22s; }
+    .btn-inv:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.55); }
+    .r { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .r.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; }
+    .foot { background: #1A1612; padding: 4.5rem 3rem 2rem; }
+    .foot-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 2rem; }
+    .foot-name { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.1rem; letter-spacing: 0.07em; text-transform: uppercase; color: rgba(255,255,255,0.85); margin-bottom: 3px; }
+    .foot-sub { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.48); margin-bottom: 1.25rem; }
+    .foot-desc { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.62); max-width: 20rem; }
+    .foot-ht { font-family: 'Jost', sans-serif; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 1.25rem; }
+    .foot-ul { list-style: none; }
+    .foot-ul li { margin-bottom: 0.55rem; }
+    .foot-ul a { font-family: 'Jost', sans-serif; font-size: 0.85rem; font-weight: 300; color: rgba(255,255,255,0.68); text-decoration: none; transition: color 0.2s; }
+    .foot-ul a:hover { color: rgba(255,255,255,0.85); }
+    .foot-btm { max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .foot-copy { font-family: 'Jost', sans-serif; font-size: 0.72rem; font-weight: 300; color: rgba(255,255,255,0.2); }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 3rem; }
+    @media (max-width: 900px) { .snav { padding: 0 1.5rem; } .wrap { padding: 0 1.5rem; } .nlinks { display: none; } .foot-grid { grid-template-columns: 1fr; gap: 2rem; } }
+  </style>
+</head>
+<body>
+
+<nav class="snav">
+  <a href="index.html" class="nlogo">
+    <img decoding="async" src="assets/logo.png" alt="Mary Boc" style="height:46px; display:block; mix-blend-mode:multiply;">
+  </a>
+  <ul class="nlinks">
+    <li><a href="curs.html">Cursul</a></li>
+    <li><a href="galerie.html">Galerie</a></li>
+    <li><a href="testimoniale.html">Testimoniale</a></li>
+    <li><a href="despre.html" class="active">Despre</a></li>
+  </ul>
+  <a href="contact.html" class="ncta">Înscrie-te</a>
+</nav>
+
+
+<!-- ══ HERO ══ -->
+<section style="display:grid; grid-template-columns:45% 55%; min-height:calc(80dvh - 68px);" class="hero-grid">
+  <!-- Left: text -->
+  <div style="display:flex; flex-direction:column; justify-content:flex-end; padding:4rem 4rem 4rem 3rem; border-right:1px solid #D6CEBC;">
+    <div class="slabel r"><span class="snum">—</span><span class="sline"></span><span class="stxt">Povestea mea</span></div>
+    <h1 class="dxl r d1">Mary<br>Boc</h1>
+    <p class="body r d2" style="margin-top:1.5rem; max-width:22rem;">Instructor de tunsori. Fostă hairstylist în saloane din România și Europa. Fondatoarea acestei academii.</p>
+  </div>
+
+  <!-- Right: tall photo -->
+  <div style="position:relative; overflow:hidden; min-height:450px;">
+    <img decoding="async" fetchpriority="high" src="assets/mary.jpg" alt="Mary Boc" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 10%;">
+    <div style="position:absolute; inset:0; background:linear-gradient(to bottom, rgba(20,12,6,0.05) 0%, rgba(20,12,6,0) 50%, rgba(20,12,6,0.5) 100%);"></div>
+  </div>
+</section>
+
+
+<!-- ══ STORY ══ -->
+<section style="padding:7rem 0;">
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns:2fr 3fr; gap:7rem; align-items:start;">
+
+      <!-- Left: side photo + caption -->
+      <div class="r" style="position:sticky; top:6rem;">
+        <div style="aspect-ratio:3/4; position:relative; overflow:hidden; margin-bottom:1.25rem;">
+          <img decoding="async" src="assets/mary.jpg" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 5%;" loading="lazy">
+        </div>
+        <div style="display:flex; gap:2rem; padding-top:1.25rem; border-top:1px solid #D6CEBC;">
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:600; color:#1A1612; line-height:1;">10+</div>
+            <div style="font-family:'Jost',sans-serif; font-size:0.6rem; font-weight:300; letter-spacing:0.14em; text-transform:uppercase; color:#7A6858; margin-top:3px;">Ani activitate</div>
+          </div>
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:600; color:#1A1612; line-height:1;">500+</div>
+            <div style="font-family:'Jost',sans-serif; font-size:0.6rem; font-weight:300; letter-spacing:0.14em; text-transform:uppercase; color:#7A6858; margin-top:3px;">Studenți</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: long-form story -->
+      <div class="r d1">
+        <div class="slabel" style="margin-bottom:2rem;"><span class="snum">01</span><span class="sline"></span><span class="stxt">Povestea</span></div>
+        <h2 class="dlg" style="margin-bottom:2rem;">O meserie<br><em>înrădăcinată</em></h2>
+
+        <p class="body" style="margin-bottom:1.5rem;">M-am apucat de frizerie la 16 ani — cu foarfecele mamei mele și cu răbdarea bunicii. Nimeni nu m-a convins. A fost pur și simplu ceea ce simțeam că trebuie să fac. Primul client a fost chiar mama mea, și nu a arătat rău deloc.</p>
+
+        <p class="body" style="margin-bottom:1.5rem;">Am urmat cursuri, am lucrat în saloane mici și mari, am tuns sute de oameni cu păr fin, gros, creț, vopsit, degradat. Am greșit, am corectat, am învățat de fiecare dată. Câțiva ani mai târziu, am lucrat și în afara României — experiențe care mi-au lărgit vocabularul estetic și mi-au arătat că tehnica e universală, dar sensibilitatea față de fiecare client e ce face diferența.</p>
+
+        <p class="body" style="margin-bottom:2.5rem;">La un moment dat, am realizat că ce pot oferi nu e doar un tuns bun — e o metodă. Un mod de a gândi, de a vedea, de a acționa cu foarfecele în mână. Și atunci am decis că metoda asta trebuie împărtășită.</p>
+
+        <!-- Pullquote -->
+        <div style="border-left:2px solid #7D5A3C; padding-left:1.5rem; margin-bottom:2.5rem;">
+          <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.35rem; line-height:1.55; color:#1A1612;">"Cursul ăsta e tot ce aș fi vrut să știu la 16 ani. Nimic ascuns, nimic în exces — doar ce contează cu adevărat."</p>
+        </div>
+
+        <p class="body" style="margin-bottom:2.5rem;">Cursul a fost construit lent, cu grijă. Nu am vrut să fac ceva rapid sau generic. Am filmat, am refăcut, am editat până când fiecare lecție a explicat exact ce trebuia să explice — nimic mai mult, nimic mai puțin.</p>
+
+        <a href="curs.html" class="btn">Descoperă cursul →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ PHILOSOPHY ══ -->
+<section style="background:#ECEAE4; padding:6rem 3rem;">
+  <div style="max-width:1240px; margin:0 auto;">
+    <div class="slabel r"><span class="snum">02</span><span class="sline"></span><span class="stxt">Filosofia mea</span></div>
+    <p class="dq r d1" style="max-width:48rem; margin-bottom:3rem;">
+      "Nu crezi că e complicat. <br>
+      Crezi că e complicat pentru că nu ți-a arătat nimeni cum.<br>
+      <span style="color:#7D5A3C;">Ăsta e rolul meu."</span>
+    </p>
+    <p class="body r d2" style="max-width:35rem;">Cred că frizeria e o meserie accesibilă oricui vrea să o înțeleagă cu adevărat. Nu ai nevoie de talent înnăscut — ai nevoie de un ghid bun, de practică, și de răbdare față de tine.</p>
+  </div>
+</section>
+
+
+<!-- ══ CREDENTIALS ══ -->
+<section style="padding:6rem 0; border-bottom:1px solid #D6CEBC;">
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:3rem;">
+      <div class="r">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:600; color:#1A1612; line-height:1; margin-bottom:0.5rem;">10+</div>
+        <div style="font-family:'Jost',sans-serif; font-size:0.62rem; font-weight:300; letter-spacing:0.14em; text-transform:uppercase; color:#7A6858;">Ani de experiență activă în frizerie</div>
+      </div>
+      <div class="r d1">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:600; color:#1A1612; line-height:1; margin-bottom:0.5rem;">500+</div>
+        <div style="font-family:'Jost',sans-serif; font-size:0.62rem; font-weight:300; letter-spacing:0.14em; text-transform:uppercase; color:#7A6858;">Studenți care au absolvit cursul</div>
+      </div>
+      <div class="r d2">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:600; color:#1A1612; line-height:1; margin-bottom:0.5rem;">3</div>
+        <div style="font-family:'Jost',sans-serif; font-size:0.62rem; font-weight:300; letter-spacing:0.14em; text-transform:uppercase; color:#7A6858;">Țări în care am lucrat ca hairstylist</div>
+      </div>
+      <div class="r d3">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:600; color:#1A1612; line-height:1; margin-bottom:0.5rem;">∞</div>
+        <div style="font-family:'Jost',sans-serif; font-size:0.62rem; font-weight:300; letter-spacing:0.14em; text-transform:uppercase; color:#7A6858;">Disponibilitate pentru studenții mei</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ CTA ══ -->
+<section style="background:#1A1612; padding:6rem 3rem;">
+  <div style="max-width:1240px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center;">
+    <div class="r">
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3.25rem); font-weight:600; line-height:1.05; letter-spacing:-0.02em; color:rgba(255,255,255,0.92); margin-bottom:1rem;">
+        Hai să <em style="font-style:italic; font-weight:400; color:#C4904A;">pornim</em> împreună.
+      </h2>
+      <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.95rem; line-height:1.8; color:rgba(255,255,255,0.72);">Cursul e acolo. Tu ești aici. Lipsește doar primul pas.</p>
+    </div>
+    <div class="r d1" style="display:flex; flex-direction:column; gap:1.25rem; align-items:flex-start;">
+      <a href="curs.html" class="btn-inv">Descoperă cursul →</a>
+      <a href="contact.html" style="font-family:'Jost',sans-serif; font-size:0.75rem; font-weight:300; color:rgba(255,255,255,0.3); text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.12); padding-bottom:2px; transition:color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.6)'" onmouseout="this.style.color='rgba(255,255,255,0.3)'">Sau scrie-mi direct →</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <div class="foot-name">Mary Boc</div>
+      <div class="foot-sub">Academie de Tunsori</div>
+      <p class="foot-desc">Cursuri online de tunsori pentru oricine îndrăznește să înceapă.</p>
+    </div>
+    <div>
+      <div class="foot-ht">Pagini</div>
+      <ul class="foot-ul">
+        <li><a href="index.html">Acasă</a></li>
+        <li><a href="curs.html">Cursul</a></li>
+        <li><a href="galerie.html">Galerie</a></li>
+        <li><a href="testimoniale.html">Testimoniale</a></li>
+        <li><a href="despre.html">Despre Mary</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-ht">Legal</div>
+      <ul class="foot-ul">
+        <li><a href="#">Termeni & Condiții</a></li>
+        <li><a href="#">Confidențialitate</a></li>
+        <li><a href="#">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-btm">
+    <p class="foot-copy">© 2025 Mary Boc. Toate drepturile rezervate.</p>
+    <p class="foot-copy">Construit cu grijă.</p>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.r');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  els.forEach(el => obs.observe(el));
+  setTimeout(() => els.forEach(el => el.classList.add('in')), 500);
+</script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galerie — Mary Boc</title>
+  <meta name="description" content="Galerie de proiecte și lucrări ale studentelor cursului Mary Boc — tunsori clasice, moderne, masculine și feminine.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F7F5F1;
+      --cream-2: #ECEAE4;
+      --espresso: #1A1612;
+      --sienna: #7D5A3C;
+      --gold: #B8935E;
+      --body: #4A3828;
+      --link: #5A4535;
+      --line: #D6CEBC;
+      --muted: #7A6858;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Jost', system-ui, sans-serif; background: var(--cream); color: #3A2E26; -webkit-font-smoothing: antialiased; }
+    body::after { content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.18; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"); }
+
+    /* ── Nav ── */
+    .snav { height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 3rem; border-bottom: 1px solid var(--line); background: var(--cream); position: sticky; top: 0; z-index: 100; }
+    .nlogo { text-decoration: none; }
+    .nlinks { display: flex; align-items: center; gap: 2.25rem; list-style: none; }
+    .nlinks a { font-family: 'Jost', sans-serif; font-weight: 400; font-size: 0.82rem; letter-spacing: 0.06em; color: #3A2E26; text-decoration: none; transition: color 0.2s; position: relative; padding-bottom: 4px; }
+    .nlinks a:hover { color: var(--sienna); }
+    .nlinks a.active { color: var(--sienna); font-weight: 500; }
+    .nlinks a.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--sienna); }
+    .ncta { font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream); background: var(--sienna); border: 1.5px solid var(--sienna); padding: 0.6rem 1.5rem; text-decoration: none; transition: background 0.2s, color 0.2s; }
+    .ncta:hover { background: transparent; color: var(--sienna); }
+
+    /* ── Type ── */
+    .slabel { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.75rem; }
+    .snum { font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; color: var(--sienna); font-weight: 400; min-width: 20px; }
+    .sline { flex: 0 0 36px; height: 1px; background: var(--line); }
+    .stxt { font-family: 'Jost', sans-serif; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .dxl { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(3rem, 5.5vw, 5rem); font-weight: 600; line-height: 0.96; letter-spacing: -0.02em; color: var(--espresso); }
+    .dxl em { font-style: italic; font-weight: 400; }
+    .dlg { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 600; line-height: 1.07; letter-spacing: -0.02em; color: var(--espresso); }
+    .dlg em { font-style: italic; font-weight: 400; }
+    .body { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 1rem; line-height: 1.8; color: var(--body); }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 3rem; }
+
+    /* ── Filter Pills ── */
+    .pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .pill { font-family: 'Jost', sans-serif; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.7rem 1.4rem; background: var(--cream); color: var(--espresso); border: 1px solid var(--sienna); cursor: pointer; transition: background 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease); }
+    .pill:hover { transform: translateY(-1px); }
+    .pill.active { background: var(--sienna); color: var(--cream); }
+    .pill:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    /* ── Gallery Grid ── */
+    .gal {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 110px;
+      gap: 18px;
+    }
+    .gi {
+      position: relative; overflow: hidden; cursor: pointer;
+      background: var(--cream-2);
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .gi.in { opacity: 1; transform: none; }
+    .gi.hide { display: none; }
+    .gi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
+    .gi:hover img { transform: scale(1.05); }
+    .gi-ov { position: absolute; inset: 0; background: linear-gradient(to top, rgba(125,90,60,0.78) 0%, rgba(125,90,60,0.18) 55%, rgba(125,90,60,0) 100%); opacity: 0; transition: opacity 0.45s var(--ease); }
+    .gi:hover .gi-ov { opacity: 1; }
+    .gi-cap { position: absolute; left: 1.4rem; right: 1.4rem; bottom: 1.4rem; opacity: 0; transform: translateY(8px); transition: opacity 0.45s var(--ease) 0.05s, transform 0.45s var(--ease) 0.05s; }
+    .gi:hover .gi-cap { opacity: 1; transform: none; }
+    .gi-name { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 1.45rem; line-height: 1.15; color: #fff; margin-bottom: 0.35rem; }
+    .gi-tag { font-family: 'Jost', sans-serif; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.82); }
+
+    /* tile spans */
+    .gi.t-1 { grid-column: span 1; grid-row: span 3; }
+    .gi.t-2 { grid-column: span 1; grid-row: span 4; }
+    .gi.t-3 { grid-column: span 2; grid-row: span 3; }
+    .gi.t-4 { grid-column: span 1; grid-row: span 5; }
+    .gi.t-5 { grid-column: span 2; grid-row: span 4; }
+    .gi.t-6 { grid-column: span 1; grid-row: span 3; }
+
+    /* ── Lightbox ── */
+    .lb { position: fixed; inset: 0; z-index: 200; background: rgba(20,12,6,0.92); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s var(--ease); }
+    .lb.open { opacity: 1; pointer-events: auto; }
+    .lb-img-wrap { position: relative; max-width: 88vw; max-height: 86vh; transform: scale(0.96); transition: transform 0.4s var(--ease); }
+    .lb.open .lb-img-wrap { transform: scale(1); }
+    .lb img { display: block; max-width: 88vw; max-height: 86vh; object-fit: contain; }
+    .lb-cap { position: absolute; left: 0; right: 0; bottom: -2.4rem; text-align: center; }
+    .lb-cap-name { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 1.1rem; color: rgba(255,255,255,0.9); }
+    .lb-cap-tag { font-family: 'Jost', sans-serif; font-size: 0.6rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(184,147,94,0.85); margin-top: 4px; }
+    .lb-btn { position: absolute; top: 1.5rem; right: 1.5rem; width: 44px; height: 44px; background: transparent; border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+    .lb-btn:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); }
+    .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; background: transparent; border: 1px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+    .lb-nav.prev { left: 1.5rem; }
+    .lb-nav.next { right: 1.5rem; }
+    .lb-nav:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); }
+
+    /* ── Reveal ── */
+    .r { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .r.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; }
+
+    /* ── Footer ── */
+    .foot { background: var(--espresso); padding: 4.5rem 3rem 2rem; }
+    .foot-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 2rem; }
+    .foot-name { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.1rem; letter-spacing: 0.07em; text-transform: uppercase; color: rgba(255,255,255,0.85); margin-bottom: 3px; }
+    .foot-sub { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.48); margin-bottom: 1.25rem; }
+    .foot-desc { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.62); max-width: 20rem; }
+    .foot-ht { font-family: 'Jost', sans-serif; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 1.25rem; }
+    .foot-ul { list-style: none; }
+    .foot-ul li { margin-bottom: 0.55rem; }
+    .foot-ul a { font-family: 'Jost', sans-serif; font-size: 0.85rem; font-weight: 300; color: rgba(255,255,255,0.68); text-decoration: none; transition: color 0.2s; }
+    .foot-ul a:hover { color: rgba(255,255,255,0.85); }
+    .foot-btm { max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .foot-copy { font-family: 'Jost', sans-serif; font-size: 0.72rem; font-weight: 300; color: rgba(255,255,255,0.2); }
+
+    @media (max-width: 1100px) {
+      .gal { grid-template-columns: repeat(3, 1fr); }
+      .gi.t-3, .gi.t-5 { grid-column: span 2; }
+    }
+    @media (max-width: 760px) {
+      .snav { padding: 0 1.5rem; } .wrap { padding: 0 1.5rem; } .nlinks { display: none; }
+      .gal { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 90px; gap: 12px; }
+      .gi.t-1, .gi.t-2, .gi.t-3, .gi.t-4, .gi.t-5, .gi.t-6 { grid-column: span 1; grid-row: span 3; }
+      .gi.t-3, .gi.t-5 { grid-row: span 4; }
+      .foot-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .foot-btm { flex-direction: column; gap: 0.5rem; }
+      .lb-nav.prev { left: 0.5rem; } .lb-nav.next { right: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="snav">
+  <a href="index.html" class="nlogo">
+    <img decoding="async" src="assets/logo.png" alt="Mary Boc" style="height:46px; display:block; mix-blend-mode:multiply;">
+  </a>
+  <ul class="nlinks">
+    <li><a href="index.html">Acasă</a></li>
+    <li><a href="curs.html">Curs</a></li>
+    <li><a href="galerie.html" class="active">Galerie</a></li>
+    <li><a href="testimoniale.html">Testimoniale</a></li>
+    <li><a href="despre.html">Despre</a></li>
+  </ul>
+  <a href="contact.html" class="ncta">Înscrie-te</a>
+</nav>
+
+
+<!-- ══ HERO ══ -->
+<section style="padding:5.5rem 3rem 3.5rem; border-bottom:1px solid var(--line);">
+  <div style="max-width:1240px; margin:0 auto; display:grid; grid-template-columns:1.4fr 1fr; gap:5rem; align-items:end;">
+    <div>
+      <div class="slabel r"><span class="snum">—</span><span class="sline"></span><span class="stxt">Proiecte · Studente</span></div>
+      <h1 class="dxl r d1"><em>Galerie</em></h1>
+    </div>
+    <p class="body r d2" style="padding-bottom:0.6rem; max-width:30rem;">O selecție din lucrările studentelor cursului — tunsori realizate acasă, pe modele reale, după parcurgerea modulelor. Fiecare imagine e un proiect terminat, nu o promisiune.</p>
+  </div>
+</section>
+
+
+<!-- ══ FILTERS ══ -->
+<section style="padding:3rem 3rem 1.25rem;">
+  <div style="max-width:1240px; margin:0 auto;" class="r">
+    <div class="pills" id="pills">
+      <button class="pill active" data-f="all">Toate</button>
+      <button class="pill" data-f="clasic">Clasic</button>
+      <button class="pill" data-f="modern">Modern</button>
+      <button class="pill" data-f="masculin">Masculin</button>
+      <button class="pill" data-f="feminin">Feminin</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ GRID ══ -->
+<section style="padding:1.5rem 3rem 6rem;">
+  <div style="max-width:1240px; margin:0 auto;">
+    <div class="gal" id="gal">
+
+      <div class="gi t-1" data-cat="feminin clasic" data-name="Bob structurat" data-tag="Clasic · Feminin"
+           data-src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1600&q=75&auto=format&fit=crop">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=900&q=75&auto=format&fit=crop" alt="Bob structurat">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><div class="gi-name">Bob structurat</div><div class="gi-tag">Clasic · Feminin</div></div>
+      </div>
+
+      <div class="gi t-2" data-cat="masculin modern" data-name="Fade modern" data-tag="Modern · Masculin"
+           data-src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=1600&q=75&auto=format&fit=crop">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=900&q=75&auto=format&fit=crop" alt="Fade modern">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><div class="gi-name">Fade modern</div><div class="gi-tag">Modern · Masculin</div></div>
+      </div>
+
+      <div class="gi t-3" data-cat="feminin modern" data-name="Layered shag" data-tag="Modern · Feminin"
+           data-src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=75&auto=format&fit=crop">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=75&auto=format&fit=crop" alt="Layered shag">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><div class="gi-name">Layered shag</div><div class="gi-tag">Modern · Feminin</div></div>
+      </div>
+
+      <div class="gi t-1" data-cat="masculin clasic" data-name="Tuns scurt clasic" data-tag="Clasic · Masculin"
+           data-src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1600&q=75&auto=format&fit=crop">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=900&q=75&auto=format&fit=crop" alt="Tuns scurt clasic">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><div class="gi-name">Tuns scurt clasic</div><div class="gi-tag">Clasic · Masculin</div></div>
+      </div>
+
+      <div class="gi t-2" data-cat="feminin clasic" data-name="Pixie elegant" data-tag="Clasic · Feminin"
+           data-src="https://images.unsplash.com/photo-1559599101-f09722fb4948?w=1600&q=75&auto=format&fit=crop">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1559599101-f09722fb4948?w=900&q=75&auto=format&fit=crop" alt="Pixie elegant">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><div class="gi-name">Pixie elegant</div><div class="gi-tag">Clasic · Feminin</div></div>
+      </div>
+
+      <div class="gi t-3" data-cat="masculin modern" data-name="Studio session" data-tag="Modern · Masculin"
+           data-src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&q=75&auto=format&fit=crop">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=75&auto=format&fit=crop" alt="Studio session">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><div class="gi-name">Sesiune de studio</div><div class="gi-tag">Modern · Masculin</div></div>
+      </div>
+
+      <div class="gi t-4" data-cat="feminin modern" data-name="Long layered" data-tag="Modern · Feminin"
+           data-src="https://images.unsplash.com/photo-1504703395950-b89145a5425b?w=1600&q=75&auto=format&fit=crop">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1504703395950-b89145a5425b?w=900&q=75&auto=format&fit=crop" alt="Long layered">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><div class="gi-name">Layered lung</div><div class="gi-tag">Modern · Feminin</div></div>
+      </div>
+
+      <div class="gi t-1" data-cat="masculin clasic" data-name="Detalii pentru fade" data-tag="Clasic · Masculin"
+           data-src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=1600&q=75&auto=format&fit=crop">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=900&q=75&auto=format&fit=crop" alt="Detalii fade">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><div class="gi-name">Detalii fade</div><div class="gi-tag">Clasic · Masculin</div></div>
+      </div>
+
+      <div class="gi t-1" data-cat="masculin modern" data-name="Texturat & finisat" data-tag="Modern · Masculin"
+           data-src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1600&q=75&auto=format&fit=crop">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=900&q=75&auto=format&fit=crop" alt="Texturat">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><div class="gi-name">Texturat &amp; finisat</div><div class="gi-tag">Modern · Masculin</div></div>
+      </div>
+
+      <div class="gi t-2" data-cat="feminin modern" data-name="Mid bob actual" data-tag="Modern · Feminin"
+           data-src="https://images.unsplash.com/photo-1571907483086-3c6c4d4e1cf4?w=1600&q=75&auto=format&fit=crop">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1571907483086-3c6c4d4e1cf4?w=900&q=75&auto=format&fit=crop" alt="Mid bob">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><div class="gi-name">Mid bob actual</div><div class="gi-tag">Modern · Feminin</div></div>
+      </div>
+
+      <div class="gi t-1" data-cat="feminin clasic" data-name="Coafat post-tuns" data-tag="Clasic · Feminin"
+           data-src="https://images.unsplash.com/photo-1493106819501-66d381c466f1?w=1600&q=75&auto=format&fit=crop">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1493106819501-66d381c466f1?w=900&q=75&auto=format&fit=crop" alt="Coafat post-tuns">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><div class="gi-name">Coafat post-tuns</div><div class="gi-tag">Clasic · Feminin</div></div>
+      </div>
+
+      <div class="gi t-3" data-cat="masculin modern" data-name="Sesiune practică" data-tag="Modern · Masculin"
+           data-src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1600&q=75&auto=format&fit=crop">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1200&q=75&auto=format&fit=crop" alt="Sesiune practică">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><div class="gi-name">Sesiune practică</div><div class="gi-tag">Modern · Masculin</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ Lightbox ══ -->
+<div class="lb" id="lb" aria-hidden="true">
+  <button class="lb-nav prev" id="lbPrev" aria-label="Anterior">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="lb-img-wrap">
+    <img loading="lazy" id="lbImg" src="" alt="">
+    <div class="lb-cap">
+      <div class="lb-cap-name" id="lbName"></div>
+      <div class="lb-cap-tag" id="lbTag"></div>
+    </div>
+  </div>
+  <button class="lb-nav next" id="lbNext" aria-label="Următor">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="lb-btn" id="lbClose" aria-label="Închide">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </button>
+</div>
+
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <div class="foot-name">Mary Boc</div>
+      <div class="foot-sub">Academie de Tunsori</div>
+      <p class="foot-desc">Cursuri online de tunsori pentru oricine îndrăznește să înceapă. Pasionat sau profesionist — toți sunt bine-veniți.</p>
+    </div>
+    <div>
+      <div class="foot-ht">Pagini</div>
+      <ul class="foot-ul">
+        <li><a href="index.html">Acasă</a></li>
+        <li><a href="curs.html">Curs</a></li>
+        <li><a href="galerie.html">Galerie</a></li>
+        <li><a href="testimoniale.html">Testimoniale</a></li>
+        <li><a href="despre.html">Despre</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-ht">Legal</div>
+      <ul class="foot-ul">
+        <li><a href="#">Termeni & Condiții</a></li>
+        <li><a href="#">Confidențialitate</a></li>
+        <li><a href="#">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-btm">
+    <p class="foot-copy">© 2025 Mary Boc. Toate drepturile rezervate.</p>
+    <p class="foot-copy">Construit cu grijă.</p>
+  </div>
+</footer>
+
+<script>
+  // Reveal
+  const els = document.querySelectorAll('.r, .gi');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        const idx = Array.from(document.querySelectorAll('.gi')).indexOf(e.target);
+        if (idx >= 0) e.target.style.transitionDelay = (idx % 6) * 0.06 + 's';
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.06 });
+  els.forEach(el => obs.observe(el));
+  setTimeout(() => els.forEach(el => el.classList.add('in')), 600);
+
+  // Filter pills
+  const pills = document.querySelectorAll('.pill');
+  const items = document.querySelectorAll('.gi');
+  pills.forEach(p => p.addEventListener('click', () => {
+    pills.forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    const f = p.dataset.f;
+    items.forEach(it => {
+      const cats = it.dataset.cat.split(' ');
+      if (f === 'all' || cats.includes(f)) { it.classList.remove('hide'); }
+      else { it.classList.add('hide'); }
+    });
+  }));
+
+  // Lightbox
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lbImg');
+  const lbName = document.getElementById('lbName');
+  const lbTag = document.getElementById('lbTag');
+  let visible = () => Array.from(items).filter(i => !i.classList.contains('hide'));
+  let idx = 0;
+  function show(i) {
+    const v = visible();
+    if (!v.length) return;
+    idx = (i + v.length) % v.length;
+    const el = v[idx];
+    lbImg.src = el.dataset.src;
+    lbImg.alt = el.dataset.name;
+    lbName.textContent = el.dataset.name;
+    lbTag.textContent = el.dataset.tag;
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  items.forEach(it => it.addEventListener('click', () => {
+    const v = visible();
+    show(v.indexOf(it));
+  }));
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', e => { e.stopPropagation(); show(idx - 1); });
+  document.getElementById('lbNext').addEventListener('click', e => { e.stopPropagation(); show(idx + 1); });
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'ArrowRight') show(idx + 1);
+  });
+</script>
+</body>
+</html>

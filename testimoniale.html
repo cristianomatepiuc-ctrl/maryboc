@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimoniale — Mary Boc</title>
+  <meta name="description" content="Voci ale studentelor care au absolvit cursul Mary Boc. Rezultate reale, povești reale.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F7F5F1;
+      --cream-2: #ECEAE4;
+      --espresso: #1A1612;
+      --sienna: #7D5A3C;
+      --gold: #B8935E;
+      --body: #4A3828;
+      --link: #5A4535;
+      --line: #D6CEBC;
+      --muted: #7A6858;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Jost', system-ui, sans-serif; background: var(--cream); color: #3A2E26; -webkit-font-smoothing: antialiased; }
+    body::after { content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.18; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"); }
+
+    /* ── Nav ── */
+    .snav { height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 3rem; border-bottom: 1px solid var(--line); background: var(--cream); position: sticky; top: 0; z-index: 100; }
+    .nlogo { text-decoration: none; }
+    .nlinks { display: flex; align-items: center; gap: 2.25rem; list-style: none; }
+    .nlinks a { font-family: 'Jost', sans-serif; font-weight: 400; font-size: 0.82rem; letter-spacing: 0.06em; color: #3A2E26; text-decoration: none; transition: color 0.2s; position: relative; padding-bottom: 4px; }
+    .nlinks a:hover { color: var(--sienna); }
+    .nlinks a.active { color: var(--sienna); font-weight: 500; }
+    .nlinks a.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--sienna); }
+    .ncta { font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream); background: var(--sienna); border: 1.5px solid var(--sienna); padding: 0.6rem 1.5rem; text-decoration: none; transition: background 0.2s, color 0.2s; }
+    .ncta:hover { background: transparent; color: var(--sienna); }
+
+    /* ── Type ── */
+    .slabel { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.75rem; }
+    .snum { font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; color: var(--sienna); font-weight: 400; min-width: 20px; }
+    .sline { flex: 0 0 36px; height: 1px; background: var(--line); }
+    .stxt { font-family: 'Jost', sans-serif; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .dxl { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.6rem, 5vw, 4.6rem); font-weight: 600; line-height: 0.98; letter-spacing: -0.02em; color: var(--espresso); }
+    .dxl em { font-style: italic; font-weight: 400; }
+    .dlg { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 600; line-height: 1.07; letter-spacing: -0.02em; color: var(--espresso); }
+    .dlg em { font-style: italic; font-weight: 400; }
+    .dq { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.45; color: var(--espresso); }
+    .body { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 1rem; line-height: 1.8; color: var(--body); }
+    .btn { display: inline-flex; align-items: center; gap: 0.6rem; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--sienna); color: var(--cream); border: 1.5px solid var(--sienna); padding: 0.875rem 2rem; text-decoration: none; transition: background 0.22s, color 0.22s; cursor: pointer; }
+    .btn:hover { background: transparent; color: var(--sienna); }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 3rem; }
+
+    /* ── Stats ── */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; padding-top: 3rem; border-top: 1px solid var(--line); }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 4vw, 3.6rem); font-weight: 600; line-height: 1; color: var(--espresso); letter-spacing: -0.02em; }
+    .stat-num em { font-style: italic; font-weight: 400; color: var(--sienna); }
+    .stat-lbl { font-family: 'Jost', sans-serif; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 0.7rem; }
+
+    /* ── Stars ── */
+    .stars { display: inline-flex; gap: 3px; }
+    .stars svg { width: 14px; height: 14px; fill: var(--gold); }
+
+    /* ── Editorial cards ── */
+    .ed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .ec { background: var(--cream); border: 1px solid var(--line); padding: 2rem 1.85rem 1.85rem; transition: transform 0.4s var(--ease), border-color 0.3s var(--ease); display: flex; flex-direction: column; gap: 1.1rem; }
+    .ec:hover { transform: translateY(-4px); border-color: var(--sienna); }
+    .ec-q { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.94rem; line-height: 1.7; color: var(--body); flex: 1; }
+    .ec-foot { display: flex; align-items: center; gap: 0.85rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+    .ec-av { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: var(--cream-2); }
+    .ec-av img { width: 100%; height: 100%; object-fit: cover; }
+    .ec-name { font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.82rem; color: var(--espresso); margin-bottom: 2px; }
+    .ec-city { font-family: 'Jost', sans-serif; font-size: 0.6rem; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+    /* card variants for visual rhythm */
+    .ec.feat { background: var(--cream-2); }
+    .ec.dark { background: var(--espresso); border-color: var(--espresso); }
+    .ec.dark .ec-q { color: rgba(255,255,255,0.78); }
+    .ec.dark .ec-foot { border-top-color: rgba(255,255,255,0.1); }
+    .ec.dark .ec-name { color: rgba(255,255,255,0.92); }
+    .ec.dark .ec-city { color: rgba(255,255,255,0.5); }
+    .ec.dark:hover { border-color: var(--gold); }
+
+    /* ── Video cards ── */
+    .vrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .vc { position: relative; aspect-ratio: 4/5; overflow: hidden; cursor: pointer; }
+    .vc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
+    .vc:hover img { transform: scale(1.04); }
+    .vc-ov { position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,12,6,0.7) 0%, rgba(20,12,6,0.25) 50%, rgba(20,12,6,0.45) 100%); }
+    .vc-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 68px; height: 68px; border-radius: 50%; background: var(--sienna); display: flex; align-items: center; justify-content: center; transition: transform 0.35s var(--ease), background 0.3s; }
+    .vc:hover .vc-play { transform: translate(-50%, -50%) scale(1.08); background: var(--gold); }
+    .vc-play svg { width: 22px; height: 22px; margin-left: 4px; }
+    .vc-cap { position: absolute; left: 1.4rem; right: 1.4rem; bottom: 1.4rem; }
+    .vc-name { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 1.3rem; color: #fff; line-height: 1.2; margin-bottom: 0.25rem; }
+    .vc-meta { font-family: 'Jost', sans-serif; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.78); }
+
+    /* ── Video modal ── */
+    .vm { position: fixed; inset: 0; z-index: 200; background: rgba(20,12,6,0.94); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s var(--ease); }
+    .vm.open { opacity: 1; pointer-events: auto; }
+    .vm-box { width: 86vw; max-width: 720px; aspect-ratio: 16/9; background: #0e0a07; border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; transform: scale(0.96); transition: transform 0.4s var(--ease); position: relative; }
+    .vm.open .vm-box { transform: scale(1); }
+    .vm-text { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.4rem; color: rgba(255,255,255,0.6); }
+    .vm-close { position: absolute; top: -3rem; right: 0; width: 40px; height: 40px; background: transparent; border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+    .vm-close:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); }
+
+    /* ── Reveal ── */
+    .r { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .r.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; }
+
+    /* ── Footer ── */
+    .foot { background: var(--espresso); padding: 4.5rem 3rem 2rem; }
+    .foot-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 2rem; }
+    .foot-name { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.1rem; letter-spacing: 0.07em; text-transform: uppercase; color: rgba(255,255,255,0.85); margin-bottom: 3px; }
+    .foot-sub { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.48); margin-bottom: 1.25rem; }
+    .foot-desc { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.62); max-width: 20rem; }
+    .foot-ht { font-family: 'Jost', sans-serif; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 1.25rem; }
+    .foot-ul { list-style: none; }
+    .foot-ul li { margin-bottom: 0.55rem; }
+    .foot-ul a { font-family: 'Jost', sans-serif; font-size: 0.85rem; font-weight: 300; color: rgba(255,255,255,0.68); text-decoration: none; transition: color 0.2s; }
+    .foot-ul a:hover { color: rgba(255,255,255,0.85); }
+    .foot-btm { max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .foot-copy { font-family: 'Jost', sans-serif; font-size: 0.72rem; font-weight: 300; color: rgba(255,255,255,0.2); }
+
+    @media (max-width: 1000px) {
+      .ed, .vrow { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    }
+    @media (max-width: 760px) {
+      .snav { padding: 0 1.5rem; } .wrap { padding: 0 1.5rem; } .nlinks { display: none; }
+      .ed, .vrow { grid-template-columns: 1fr; gap: 18px; }
+      .stats { grid-template-columns: 1fr; gap: 1.5rem; }
+      .foot-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .foot-btm { flex-direction: column; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="snav">
+  <a href="index.html" class="nlogo">
+    <img decoding="async" src="assets/logo.png" alt="Mary Boc" style="height:46px; display:block; mix-blend-mode:multiply;">
+  </a>
+  <ul class="nlinks">
+    <li><a href="index.html">Acasă</a></li>
+    <li><a href="curs.html">Curs</a></li>
+    <li><a href="galerie.html">Galerie</a></li>
+    <li><a href="testimoniale.html" class="active">Testimoniale</a></li>
+    <li><a href="despre.html">Despre</a></li>
+  </ul>
+  <a href="contact.html" class="ncta">Înscrie-te</a>
+</nav>
+
+
+<!-- ══ HERO ══ -->
+<section style="padding:5.5rem 3rem 4rem; border-bottom:1px solid var(--line);">
+  <div style="max-width:1240px; margin:0 auto;">
+    <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:5rem; align-items:end; margin-bottom:4.5rem;">
+      <div>
+        <div class="slabel r"><span class="snum">—</span><span class="sline"></span><span class="stxt">Testimoniale</span></div>
+        <h1 class="dxl r d1">Voci ale<br><em>studentelor</em></h1>
+      </div>
+      <p class="body r d2" style="padding-bottom:0.6rem; max-width:30rem;">Sute de oameni au parcurs cursul. Iată ce au de spus — în cuvintele lor, fără retușuri.</p>
+    </div>
+
+    <div class="stats r d3">
+      <div>
+        <div class="stat-num"><span data-cnt="500" data-suf="+">0</span></div>
+        <div class="stat-lbl">Studente</div>
+      </div>
+      <div>
+        <div class="stat-num"><span data-cnt="4.9" data-suf="">0</span> <em>★</em></div>
+        <div class="stat-lbl">Evaluare medie</div>
+      </div>
+      <div>
+        <div class="stat-num"><span data-cnt="96" data-suf="%">0</span></div>
+        <div class="stat-lbl">Recomandă cursul</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ FEATURED STORY ══ -->
+<section style="padding:6.5rem 3rem;">
+  <div style="max-width:1240px; margin:0 auto; display:grid; grid-template-columns:0.85fr 1fr; gap:5rem; align-items:center;">
+
+    <div class="r" style="position:relative; aspect-ratio:4/5; overflow:hidden;">
+      <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1200&q=75&auto=format&fit=crop" alt="Ana M." style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+      <div style="position:absolute; inset:0; background:linear-gradient(135deg, rgba(125,90,60,0.18) 0%, rgba(125,90,60,0) 50%); mix-blend-mode:multiply;"></div>
+    </div>
+
+    <div class="r d1">
+      <div class="slabel" style="margin-bottom:1.75rem;"><span class="snum">01</span><span class="sline"></span><span class="stxt">Poveste centrală</span></div>
+
+      <div class="stars" style="margin-bottom:1.5rem;">
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+      </div>
+
+      <blockquote class="dq" style="margin-bottom:2rem;">"Am pornit fără nicio experiență. Foarfece de la mama, răbdare puțină. La sfârșitul săptămânii a treia tăiam părul fiicei mele, apoi al soțului, apoi al unei colege. Cursul nu te transformă peste noapte — dar îți dă exact bucățile pe care nu le găsești pe YouTube. Liniile, unghiul, ce să faci când ceva nu iese cum trebuie."</blockquote>
+
+      <div style="height:1px; background:var(--sienna); width:64px; margin:1.75rem 0;"></div>
+
+      <div style="display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap;">
+        <div style="font-family:'Jost',sans-serif; font-weight:500; font-size:1rem; color:var(--espresso);">Ana M.</div>
+        <div style="font-family:'Jost',sans-serif; font-size:0.7rem; font-weight:400; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted);">Cluj-Napoca · 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ EDITORIAL GRID ══ -->
+<section style="padding:5rem 3rem 6rem; background:var(--cream-2);">
+  <div style="max-width:1240px; margin:0 auto;">
+    <div class="slabel r"><span class="snum">02</span><span class="sline"></span><span class="stxt">Voci scrise</span></div>
+    <h2 class="dlg r d1" style="margin-bottom:3.5rem;">Ce <em>spun</em> studentele</h2>
+
+    <div class="ed">
+
+      <div class="ec r">
+        <div class="stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+        </div>
+        <p class="ec-q">"Mary explică tehnicile cu o claritate pe care nu am găsit-o nicăieri altundeva. Modulele sunt scurte, la subiect, fără timp pierdut."</p>
+        <div class="ec-foot">
+          <div class="ec-av"><img loading="lazy" decoding="async" src="https://i.pravatar.cc/200?img=5" alt=""></div>
+          <div><div class="ec-name">Ioana M.</div><div class="ec-city">Cluj-Napoca</div></div>
+        </div>
+      </div>
+
+      <div class="ec feat r d1">
+        <div class="stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+        </div>
+        <p class="ec-q">"Am terminat în trei săptămâni. Deja tai părul familiei — și al vecinilor. E mai simplu decât credeam, dar partea bună e că nu te lasă să crezi că e ușor."</p>
+        <div class="ec-foot">
+          <div class="ec-av"><img loading="lazy" decoding="async" src="https://i.pravatar.cc/200?img=12" alt=""></div>
+          <div><div class="ec-name">Andreea P.</div><div class="ec-city">București</div></div>
+        </div>
+      </div>
+
+      <div class="ec r d2">
+        <div class="stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+        </div>
+        <p class="ec-q">"Suportul după curs a fost neașteptat de valoros. Am pus o întrebare la 11 noaptea — am primit răspuns dimineața. Mary chiar e prezentă."</p>
+        <div class="ec-foot">
+          <div class="ec-av"><img loading="lazy" decoding="async" src="https://i.pravatar.cc/200?img=20" alt=""></div>
+          <div><div class="ec-name">Mihaela C.</div><div class="ec-city">Timișoara</div></div>
+        </div>
+      </div>
+
+      <div class="ec dark r">
+        <div class="stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+        </div>
+        <p class="ec-q">"Eu lucram deja în salon — am crezut că nu am ce învăța. Greșit. Modulul de fade m-a făcut să-mi reanalizez tot ce făceam de cinci ani."</p>
+        <div class="ec-foot">
+          <div class="ec-av"><img loading="lazy" decoding="async" src="https://i.pravatar.cc/200?img=33" alt=""></div>
+          <div><div class="ec-name">Alex D.</div><div class="ec-city">Iași</div></div>
+        </div>
+      </div>
+
+      <div class="ec r d1">
+        <div class="stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+        </div>
+        <p class="ec-q">"Cea mai bună investiție făcută în mine în ultimii ani. Am terminat cursul, am început să tai gratuit prietenelor — și acum primesc bani."</p>
+        <div class="ec-foot">
+          <div class="ec-av"><img loading="lazy" decoding="async" src="https://i.pravatar.cc/200?img=45" alt=""></div>
+          <div><div class="ec-name">Diana V.</div><div class="ec-city">Brașov</div></div>
+        </div>
+      </div>
+
+      <div class="ec r d2">
+        <div class="stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+        </div>
+        <p class="ec-q">"Mă temeam că nu o să înțeleg secțiunile și unghiurile. Le-am revăzut de două ori, am exersat pe peruci, și acum sunt naturale."</p>
+        <div class="ec-foot">
+          <div class="ec-av"><img loading="lazy" decoding="async" src="https://i.pravatar.cc/200?img=49" alt=""></div>
+          <div><div class="ec-name">Larisa T.</div><div class="ec-city">Sibiu</div></div>
+        </div>
+      </div>
+
+      <div class="ec feat r">
+        <div class="stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+        </div>
+        <p class="ec-q">"Am 52 de ani și mi-am dorit asta toată viața. Cursul a fost suficient de calm pentru ritmul meu și suficient de exigent pentru rezultat."</p>
+        <div class="ec-foot">
+          <div class="ec-av"><img loading="lazy" decoding="async" src="https://i.pravatar.cc/200?img=56" alt=""></div>
+          <div><div class="ec-name">Carmen R.</div><div class="ec-city">Constanța</div></div>
+        </div>
+      </div>
+
+      <div class="ec r d1">
+        <div class="stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6.1.9-4.4 4.3 1 6L10 15l-5.4 2.7 1-6L1.2 7.4l6.1-.9L10 1z"/></svg>
+        </div>
+        <p class="ec-q">"Curs serios. Nu rapid, nu spectaculos — doar serios. Exact ce căutam după prea multe tutoriale care promit minuni."</p>
+        <div class="ec-foot">
+          <div class="ec-av"><img loading="lazy" decoding="async" src="https://i.pravatar.cc/200?img=64" alt=""></div>
+          <div><div class="ec-name">Raluca G.</div><div class="ec-city">Oradea</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ VIDEO TESTIMONIALS ══ -->
+<section style="padding:6rem 3rem;">
+  <div style="max-width:1240px; margin:0 auto;">
+    <div class="slabel r"><span class="snum">03</span><span class="sline"></span><span class="stxt">În imagini</span></div>
+    <h2 class="dlg r d1" style="margin-bottom:3.5rem;">Povești <em>filmate</em></h2>
+
+    <div class="vrow">
+      <div class="vc r">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1559599101-f09722fb4948?w=900&q=75&auto=format&fit=crop" alt="Video Ioana">
+        <div class="vc-ov"></div>
+        <div class="vc-play">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7-11-7z"/></svg>
+        </div>
+        <div class="vc-cap">
+          <div class="vc-name">Ioana — De la zero la primul client</div>
+          <div class="vc-meta">02:14 · Cluj</div>
+        </div>
+      </div>
+
+      <div class="vc r d1">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1571907483086-3c6c4d4e1cf4?w=900&q=75&auto=format&fit=crop" alt="Video Andreea">
+        <div class="vc-ov"></div>
+        <div class="vc-play">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7-11-7z"/></svg>
+        </div>
+        <div class="vc-cap">
+          <div class="vc-name">Andreea — Trei săptămâni mai târziu</div>
+          <div class="vc-meta">03:08 · București</div>
+        </div>
+      </div>
+
+      <div class="vc r d2">
+        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=900&q=75&auto=format&fit=crop" alt="Video Alex">
+        <div class="vc-ov"></div>
+        <div class="vc-play">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7-11-7z"/></svg>
+        </div>
+        <div class="vc-cap">
+          <div class="vc-name">Alex — Salon, după 5 ani</div>
+          <div class="vc-meta">02:42 · Iași</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ Video Modal ══ -->
+<div class="vm" id="vm" aria-hidden="true">
+  <div class="vm-box">
+    <button class="vm-close" id="vmClose" aria-label="Închide">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <div class="vm-text">Video se încarcă...</div>
+  </div>
+</div>
+
+
+<!-- ══ FINAL CTA ══ -->
+<section style="background:var(--espresso); padding:6rem 3rem;">
+  <div style="max-width:1240px; margin:0 auto; display:flex; flex-direction:column; align-items:center; text-align:center; gap:2rem;">
+    <div class="r" style="display:flex; align-items:center; gap:0.75rem;">
+      <span style="font-family:'Cormorant Garamond',serif; font-size:0.82rem; color:rgba(196,144,74,0.8);">—</span>
+      <div style="flex:0 0 36px; height:1px; background:rgba(255,255,255,0.12);"></div>
+      <span style="font-family:'Jost',sans-serif; font-size:0.65rem; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.55);">Următorul pas</span>
+    </div>
+    <h2 class="r d1" style="font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:400; font-size:clamp(2.2rem,4.5vw,3.6rem); line-height:1.05; letter-spacing:-0.02em; color:rgba(255,255,255,0.94); max-width:30rem;">
+      Vrei să fii<br><span style="color:var(--gold);">următoarea?</span>
+    </h2>
+    <a href="curs.html" class="btn r d2" style="margin-top:0.5rem;">Începe cursul →</a>
+  </div>
+</section>
+
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <div class="foot-name">Mary Boc</div>
+      <div class="foot-sub">Academie de Tunsori</div>
+      <p class="foot-desc">Cursuri online de tunsori pentru oricine îndrăznește să înceapă. Pasionat sau profesionist — toți sunt bine-veniți.</p>
+    </div>
+    <div>
+      <div class="foot-ht">Pagini</div>
+      <ul class="foot-ul">
+        <li><a href="index.html">Acasă</a></li>
+        <li><a href="curs.html">Curs</a></li>
+        <li><a href="galerie.html">Galerie</a></li>
+        <li><a href="testimoniale.html">Testimoniale</a></li>
+        <li><a href="despre.html">Despre</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-ht">Legal</div>
+      <ul class="foot-ul">
+        <li><a href="#">Termeni & Condiții</a></li>
+        <li><a href="#">Confidențialitate</a></li>
+        <li><a href="#">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-btm">
+    <p class="foot-copy">© 2025 Mary Boc. Toate drepturile rezervate.</p>
+    <p class="foot-copy">Construit cu grijă.</p>
+  </div>
+</footer>
+
+<script>
+  // Reveal
+  const rs = document.querySelectorAll('.r');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  rs.forEach(el => obs.observe(el));
+  setTimeout(() => rs.forEach(el => el.classList.add('in')), 500);
+
+  // Stat counter
+  const cnts = document.querySelectorAll('[data-cnt]');
+  const cobs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseFloat(el.dataset.cnt);
+      const suf = el.dataset.suf || '';
+      const isFloat = !Number.isInteger(target);
+      const dur = 1500;
+      const start = performance.now();
+      function tick(t) {
+        const p = Math.min(1, (t - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const v = target * eased;
+        el.textContent = (isFloat ? v.toFixed(1) : Math.round(v)) + suf;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      cobs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  cnts.forEach(el => cobs.observe(el));
+
+  // Video modal
+  const vm = document.getElementById('vm');
+  const vmClose = document.getElementById('vmClose');
+  document.querySelectorAll('.vc').forEach(c => c.addEventListener('click', () => {
+    vm.classList.add('open');
+    vm.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }));
+  function closeVm() {
+    vm.classList.remove('open');
+    vm.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  vmClose.addEventListener('click', closeVm);
+  vm.addEventListener('click', e => { if (e.target === vm) closeVm(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && vm.classList.contains('open')) closeVm(); });
+</script>
+</body>
+</html>

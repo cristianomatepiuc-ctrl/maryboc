@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cursul de Tunsori — Mary Boc</title>
+  <meta name="description" content="Programul complet al cursului online de tunsori cu Mary Boc. Curriculum, prețuri, testimoniale.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Jost', system-ui, sans-serif; background: #F7F5F1; color: #3A2E26; -webkit-font-smoothing: antialiased; }
+    body::after { content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.18; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"); }
+    .snav { height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 3rem; border-bottom: 1px solid #D6CEBC; background: #F7F5F1; position: sticky; top: 0; z-index: 100; }
+    .nlogo { text-decoration: none; }
+    .nlogo-name { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.2rem; letter-spacing: 0.07em; text-transform: uppercase; color: #1A1612; line-height: 1; }
+    .nlogo-sub { display: block; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: #7A6858; margin-top: 3px; }
+    .nlinks { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+    .nlinks a { font-family: 'Jost', sans-serif; font-weight: 400; font-size: 0.82rem; letter-spacing: 0.06em; color: #3A2E26; text-decoration: none; transition: color 0.2s; }
+    .nlinks a:hover, .nlinks a.active { color: #7D5A3C; }
+    .ncta { font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: #F7F5F1; background: #7D5A3C; border: 1.5px solid #7D5A3C; padding: 0.6rem 1.5rem; text-decoration: none; transition: background 0.2s, color 0.2s; }
+    .ncta:hover { background: transparent; color: #7D5A3C; }
+    .slabel { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.75rem; }
+    .snum { font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; color: #7D5A3C; font-weight: 400; min-width: 20px; }
+    .sline { flex: 0 0 36px; height: 1px; background: #D6CEBC; }
+    .stxt { font-family: 'Jost', sans-serif; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #7A6858; }
+    .dxl { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(3rem, 5.5vw, 5rem); font-weight: 600; line-height: 0.96; letter-spacing: -0.02em; color: #1A1612; }
+    .dxl em { font-style: italic; font-weight: 400; }
+    .dlg { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 600; line-height: 1.07; letter-spacing: -0.02em; color: #1A1612; }
+    .dlg em { font-style: italic; font-weight: 400; }
+    .dq { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.45; color: #1A1612; }
+    .body { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 1rem; line-height: 1.8; color: #4A3828; }
+    .btn { display: inline-flex; align-items: center; gap: 0.6rem; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; background: #7D5A3C; color: #F7F5F1; border: 1.5px solid #7D5A3C; padding: 0.875rem 2rem; text-decoration: none; transition: background 0.22s, color 0.22s; cursor: pointer; }
+    .btn:hover { background: transparent; color: #7D5A3C; }
+    .btn-inv { display: inline-flex; align-items: center; gap: 0.6rem; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; background: transparent; color: rgba(255,255,255,0.88); border: 1.5px solid rgba(255,255,255,0.28); padding: 0.875rem 2rem; text-decoration: none; transition: background 0.22s, border-color 0.22s; }
+    .btn-inv:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.55); }
+    .lnk { font-family: 'Jost', sans-serif; font-weight: 400; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: #5A4535; text-decoration: none; border-bottom: 1px solid #C8BEB4; padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
+    .lnk:hover { color: #7D5A3C; border-color: #7D5A3C; }
+    .fi { display: flex; gap: 1.25rem; padding: 1.1rem 0; border-top: 1px solid #D6CEBC; }
+    .fi-n { font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; font-weight: 600; color: #7D5A3C; min-width: 22px; padding-top: 1px; }
+    .fi-t { font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.88rem; color: #1A1612; margin-bottom: 0.2rem; }
+    .fi-d { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.83rem; color: #4A3828; line-height: 1.65; }
+    .faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 0; text-align: left; background: none; border: none; cursor: pointer; }
+    .faq-qt { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.15rem; color: #1A1612; }
+    .faq-ic { width: 18px; height: 18px; flex-shrink: 0; transition: transform 0.3s ease; color: #7D5A3C; }
+    .faq-ic.open { transform: rotate(180deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding-bottom 0.3s ease; }
+    .faq-a.open { max-height: 180px; padding-bottom: 1.25rem; }
+    .faq-at { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.92rem; line-height: 1.75; color: #4A3828; }
+    .r { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .r.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; }
+    .foot { background: #1A1612; padding: 4.5rem 3rem 2rem; }
+    .foot-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 2rem; }
+    .foot-name { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.1rem; letter-spacing: 0.07em; text-transform: uppercase; color: rgba(255,255,255,0.85); margin-bottom: 3px; }
+    .foot-sub { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.48); margin-bottom: 1.25rem; }
+    .foot-desc { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.62); max-width: 20rem; }
+    .foot-ht { font-family: 'Jost', sans-serif; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 1.25rem; }
+    .foot-ul { list-style: none; }
+    .foot-ul li { margin-bottom: 0.55rem; }
+    .foot-ul a { font-family: 'Jost', sans-serif; font-size: 0.85rem; font-weight: 300; color: rgba(255,255,255,0.68); text-decoration: none; transition: color 0.2s; }
+    .foot-ul a:hover { color: rgba(255,255,255,0.85); }
+    .foot-btm { max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .foot-copy { font-family: 'Jost', sans-serif; font-size: 0.72rem; font-weight: 300; color: rgba(255,255,255,0.2); }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 3rem; }
+    @media (max-width: 900px) {
+      .snav { padding: 0 1.5rem; } .wrap { padding: 0 1.5rem; } .nlinks { display: none; }
+      .foot-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="snav">
+  <a href="index.html" class="nlogo">
+    <img decoding="async" src="assets/logo.png" alt="Mary Boc" style="height:46px; display:block; mix-blend-mode:multiply;">
+  </a>
+  <ul class="nlinks">
+    <li><a href="curs.html" class="active">Cursul</a></li>
+    <li><a href="galerie.html">Galerie</a></li>
+    <li><a href="testimoniale.html">Testimoniale</a></li>
+    <li><a href="despre.html">Despre</a></li>
+  </ul>
+  <a href="contact.html" class="ncta">Înscrie-te</a>
+</nav>
+
+
+<!-- ══ PAGE HEADER ══ -->
+<section style="padding:5rem 3rem 4rem; border-bottom:1px solid #D6CEBC;">
+  <div style="max-width:1240px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr 0.6fr; gap:5rem; align-items:end;">
+    <div>
+      <div class="slabel r" style="margin-bottom:1.5rem;"><span class="snum">—</span><span class="sline"></span><span class="stxt">Programul cursului</span></div>
+      <h1 class="dxl r d1">Cursul de<br>Tunsori<br><em>Online</em></h1>
+    </div>
+    <div class="r d2" style="padding-bottom:0.5rem;">
+      <p class="body" style="font-size:1.1rem; margin-bottom:2rem;">Un program complet, structurat de la zero — pentru oricine vrea să transforme interesul în competență reală.</p>
+      <div style="display:flex; gap:3rem; flex-wrap:wrap;">
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:2.25rem; font-weight:600; color:#1A1612; line-height:1;">8</div>
+          <div style="font-family:'Jost',sans-serif; font-size:0.62rem; font-weight:300; letter-spacing:0.14em; text-transform:uppercase; color:#7A6858; margin-top:4px;">Module</div>
+        </div>
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:2.25rem; font-weight:600; color:#1A1612; line-height:1;">40+</div>
+          <div style="font-family:'Jost',sans-serif; font-size:0.62rem; font-weight:300; letter-spacing:0.14em; text-transform:uppercase; color:#7A6858; margin-top:4px;">Lecții video</div>
+        </div>
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:2.25rem; font-weight:600; color:#1A1612; line-height:1;">∞</div>
+          <div style="font-family:'Jost',sans-serif; font-size:0.62rem; font-weight:300; letter-spacing:0.14em; text-transform:uppercase; color:#7A6858; margin-top:4px;">Acces</div>
+        </div>
+      </div>
+    </div>
+    <!-- Third column: image accent -->
+    <div class="r d3" style="align-self:stretch; min-height:220px; position:relative; overflow:hidden;">
+      <img decoding="async" fetchpriority="high" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=75&auto=format&fit=crop&crop=center" alt="Foarfece profesionale" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;">
+      <div style="position:absolute; inset:0; background:rgba(20,12,6,0.18);"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ CURRICULUM ══ -->
+<section id="program" style="padding:6rem 0;">
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:start;">
+
+      <div>
+        <div class="slabel r"><span class="snum">01</span><span class="sline"></span><span class="stxt">Ce vei învăța</span></div>
+        <h2 class="dlg r d1" style="margin-bottom:2.5rem;">Curriculum<br><em>complet</em></h2>
+
+        <div class="r d2">
+          <div class="fi"><span class="fi-n">01</span><div><div class="fi-t">Bazele frizeriei — instrumente & igienă</div><div class="fi-d">Ce ai nevoie, cum îngrijești instrumentele, normele de bază.</div></div></div>
+          <div class="fi"><span class="fi-n">02</span><div><div class="fi-t">Anatomia capului & tipuri de păr</div><div class="fi-d">Înțelegerea structurii — fundamentul oricărei tunsori reușite.</div></div></div>
+          <div class="fi"><span class="fi-n">03</span><div><div class="fi-t">Analiza formei feței</div><div class="fi-d">Cum identifici forma și ce tunsori funcționează pentru fiecare.</div></div></div>
+          <div class="fi"><span class="fi-n">04</span><div><div class="fi-t">Tehnici de tuns de bază</div><div class="fi-d">Secțiuni, unghiuri, gradații — pas cu pas, pe modele reale.</div></div></div>
+        </div>
+      </div>
+
+      <div style="padding-top:5rem;">
+        <div class="r">
+          <div class="fi"><span class="fi-n">05</span><div><div class="fi-t">Tunsori clasice feminine</div><div class="fi-d">Bob, pixie, layered — structură și execuție.</div></div></div>
+          <div class="fi"><span class="fi-n">06</span><div><div class="fi-t">Tunsori masculine & fade</div><div class="fi-d">Gradații, fade, tuns scurt — toate tehnicile moderne.</div></div></div>
+          <div class="fi"><span class="fi-n">07</span><div><div class="fi-t">Finisaje & coafat post-tuns</div><div class="fi-d">Cum finalizezi corect orice tuns pentru un rezultat profesional.</div></div></div>
+          <div class="fi"><span class="fi-n">08</span><div><div class="fi-t">Practică & auto-evaluare</div><div class="fi-d">Exerciții ghidate, cum identifici greșelile și le corectezi.</div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ HOW IT WORKS ══ -->
+<section style="position:relative; padding:6rem 3rem; overflow:hidden;">
+  <div style="position:absolute; inset:0; z-index:0;">
+    <img decoding="async" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1600&q=75&auto=format&fit=crop&crop=center" alt="" aria-hidden="true" style="width:100%; height:100%; object-fit:cover; object-position:center; filter:sepia(0.25) brightness(0.35);">
+    <div style="position:absolute; inset:0; background:rgba(247,245,241,0.91);"></div>
+  </div>
+  <div style="max-width:1240px; margin:0 auto; position:relative; z-index:1;">
+    <div class="slabel r"><span class="snum">02</span><span class="sline"></span><span class="stxt">Cum funcționează</span></div>
+    <h2 class="dlg r d1" style="margin-bottom:4rem;">Simplu, de <em>acasă</em></h2>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:3rem;">
+      <div class="r">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:3.5rem; font-weight:600; color:#D6CEBC; line-height:1; margin-bottom:1rem;">01</div>
+        <h3 style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1.35rem; color:#1A1612; margin-bottom:0.75rem;">Te înscrii</h3>
+        <p class="body" style="font-size:0.9rem;">O singură plată, fără abonament. Accesul este imediat — primești datele pe email în câteva minute.</p>
+      </div>
+      <div class="r d1">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:3.5rem; font-weight:600; color:#D6CEBC; line-height:1; margin-bottom:1rem;">02</div>
+        <h3 style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1.35rem; color:#1A1612; margin-bottom:0.75rem;">Urmărești lecțiile</h3>
+        <p class="body" style="font-size:0.9rem;">De pe orice dispozitiv, oricând. Ritmul e al tău. Revii la orice lecție de câte ori ai nevoie.</p>
+      </div>
+      <div class="r d2">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:3.5rem; font-weight:600; color:#D6CEBC; line-height:1; margin-bottom:1rem;">03</div>
+        <h3 style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1.35rem; color:#1A1612; margin-bottom:0.75rem;">Exersezi & întrebi</h3>
+        <p class="body" style="font-size:0.9rem;">Pui în practică, ai întrebări — Mary răspunde direct. Nu ești singură în proces.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ TESTIMONIALS ══ -->
+<section id="testimoniale" style="padding:6rem 0;">
+  <div class="wrap">
+    <div class="slabel r"><span class="snum">03</span><span class="sline"></span><span class="stxt">Ce spun studentele</span></div>
+    <h2 class="dlg r d1" style="margin-bottom:4rem;">Rezultate <em>reale</em></h2>
+
+    <div style="display:flex; flex-direction:column; gap:0;">
+      <div class="r" style="display:grid; grid-template-columns:1fr 2fr 1fr; gap:3rem; padding:2.5rem 0; border-top:1px solid #D6CEBC; align-items:start;">
+        <div>
+          <div style="font-family:'Jost',sans-serif; font-weight:500; font-size:0.85rem; color:#1A1612; margin-bottom:3px;">Ioana Moldovan</div>
+          <div style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.72rem; color:#7A6858;">Cluj-Napoca · 2024</div>
+        </div>
+        <blockquote style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.3rem; line-height:1.55; color:#1A1612;">"Am terminat în trei săptămâni. Deja tai părul familiei — și al vecinilor. E mai simplu decât credeam."</blockquote>
+        <div style="text-align:right; font-family:'Jost',sans-serif; font-size:0.72rem; font-weight:300; color:#7A6858; padding-top:4px;">Absolventă</div>
+      </div>
+
+      <div class="r" style="display:grid; grid-template-columns:1fr 2fr 1fr; gap:3rem; padding:2.5rem 0; border-top:1px solid #D6CEBC; align-items:start;">
+        <div>
+          <div style="font-family:'Jost',sans-serif; font-weight:500; font-size:0.85rem; color:#1A1612; margin-bottom:3px;">Andreea Preda</div>
+          <div style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.72rem; color:#7A6858;">București · 2024</div>
+        </div>
+        <blockquote style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.3rem; line-height:1.55; color:#1A1612;">"Mary explică tehnicile cu o claritate pe care nu am găsit-o nicăieri altundeva. Recomand oricui."</blockquote>
+        <div style="text-align:right; font-family:'Jost',sans-serif; font-size:0.72rem; font-weight:300; color:#7A6858; padding-top:4px;">Absolventă</div>
+      </div>
+
+      <div class="r" style="display:grid; grid-template-columns:1fr 2fr 1fr; gap:3rem; padding:2.5rem 0; border-top:1px solid #D6CEBC; border-bottom:1px solid #D6CEBC; align-items:start;">
+        <div>
+          <div style="font-family:'Jost',sans-serif; font-weight:500; font-size:0.85rem; color:#1A1612; margin-bottom:3px;">Mihaela Costea</div>
+          <div style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.72rem; color:#7A6858;">Timișoara · 2023</div>
+        </div>
+        <blockquote style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.3rem; line-height:1.55; color:#1A1612;">"Suportul primit după curs a fost neașteptat de valoros. Mary chiar răspunde și chiar ajută."</blockquote>
+        <div style="text-align:right; font-family:'Jost',sans-serif; font-size:0.72rem; font-weight:300; color:#7A6858; padding-top:4px;">Absolventă</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ PRICING ══ -->
+<section id="inscrie" style="background:#1A1612; padding:6rem 3rem;">
+  <div style="max-width:1240px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:center;">
+
+    <div class="r">
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:2rem;">
+        <span style="font-family:'Cormorant Garamond',serif; font-size:0.82rem; color:rgba(196,144,74,0.8);">—</span>
+        <div style="flex:0 0 36px; height:1px; background:rgba(255,255,255,0.12);"></div>
+        <span style="font-family:'Jost',sans-serif; font-size:0.65rem; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.55);">Înscrierea</span>
+      </div>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3.25rem); font-weight:600; line-height:1.05; letter-spacing:-0.02em; color:rgba(255,255,255,0.92); margin-bottom:1rem;">
+        Un singur preț.<br><em style="font-style:italic; font-weight:400; color:#C4904A;">Acces pe viață.</em>
+      </h2>
+      <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.95rem; line-height:1.8; color:rgba(255,255,255,0.72);">Fără abonament lunar, fără surprise. Plătești o dată și ai acces la tot — pentru totdeauna.</p>
+    </div>
+
+    <div class="r d1">
+      <div style="border:1px solid rgba(255,255,255,0.1); padding:2.5rem;">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:3.5rem; font-weight:600; color:rgba(255,255,255,0.92); line-height:1; margin-bottom:0.5rem;">399 <span style="font-size:1.5rem; font-weight:400; color:rgba(255,255,255,0.4);">lei</span></div>
+        <div style="font-family:'Jost',sans-serif; font-size:0.72rem; font-weight:300; color:rgba(255,255,255,0.55); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:2rem;">Plată unică · Fără abonament</div>
+
+        <div style="display:flex; flex-direction:column; gap:0.7rem; margin-bottom:2.25rem;">
+          <div style="display:flex; gap:0.75rem; align-items:baseline;">
+            <span style="font-family:'Cormorant Garamond',serif; font-size:0.85rem; color:#C4904A;">—</span>
+            <span style="font-family:'Jost',sans-serif; font-size:0.85rem; font-weight:300; color:rgba(255,255,255,0.55);">8 module + 40+ lecții video</span>
+          </div>
+          <div style="display:flex; gap:0.75rem; align-items:baseline;">
+            <span style="font-family:'Cormorant Garamond',serif; font-size:0.85rem; color:#C4904A;">—</span>
+            <span style="font-family:'Jost',sans-serif; font-size:0.85rem; font-weight:300; color:rgba(255,255,255,0.55);">Acces pe viață, pe orice dispozitiv</span>
+          </div>
+          <div style="display:flex; gap:0.75rem; align-items:baseline;">
+            <span style="font-family:'Cormorant Garamond',serif; font-size:0.85rem; color:#C4904A;">—</span>
+            <span style="font-family:'Jost',sans-serif; font-size:0.85rem; font-weight:300; color:rgba(255,255,255,0.55);">Suport direct de la instructor</span>
+          </div>
+          <div style="display:flex; gap:0.75rem; align-items:baseline;">
+            <span style="font-family:'Cormorant Garamond',serif; font-size:0.85rem; color:#C4904A;">—</span>
+            <span style="font-family:'Jost',sans-serif; font-size:0.85rem; font-weight:300; color:rgba(255,255,255,0.55);">Garanție de rambursare 30 de zile</span>
+          </div>
+        </div>
+
+        <a href="contact.html" class="btn-inv" style="width:100%; justify-content:center;">Înscrie-te acum →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ FAQ ══ -->
+<section style="padding:6rem 0;">
+  <div class="wrap">
+    <div style="max-width:700px;">
+      <div class="slabel r"><span class="snum">04</span><span class="sline"></span><span class="stxt">Întrebări frecvente</span></div>
+      <h2 class="dlg r d1" style="margin-bottom:3rem;">Ai <em>nelămuriri?</em></h2>
+
+      <div style="border-top:1px solid #D6CEBC;" class="r d2">
+        <div style="border-bottom:1px solid #D6CEBC;">
+          <button class="faq-q" onclick="faq(this)">
+            <span class="faq-qt">Am nevoie de experiență anterioară?</span>
+            <svg class="faq-ic" viewBox="0 0 20 20" fill="none"><path d="M5 8L10 13L15 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <div class="faq-a"><p class="faq-at">Nu, absolut deloc. Cursul este construit tocmai pentru cei care pornesc de la zero. Începem cu fundamentele și construim treptat.</p></div>
+        </div>
+        <div style="border-bottom:1px solid #D6CEBC;">
+          <button class="faq-q" onclick="faq(this)">
+            <span class="faq-qt">Cum accesez lecțiile după înscriere?</span>
+            <svg class="faq-ic" viewBox="0 0 20 20" fill="none"><path d="M5 8L10 13L15 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <div class="faq-a"><p class="faq-at">Imediat după plată primești un email cu datele de acces. Intri pe platformă și toate lecțiile sunt disponibile — de pe telefon, tabletă sau laptop.</p></div>
+        </div>
+        <div style="border-bottom:1px solid #D6CEBC;">
+          <button class="faq-q" onclick="faq(this)">
+            <span class="faq-qt">Ce instrumente trebuie să cumpăr?</span>
+            <svg class="faq-ic" viewBox="0 0 20 20" fill="none"><path d="M5 8L10 13L15 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <div class="faq-a"><p class="faq-at">În curs există un modul dedicat instrumentelor — ce să cumperi, de unde și cât să cheltuiești. Nu ai nevoie de echipament profesional pentru a începe.</p></div>
+        </div>
+        <div style="border-bottom:1px solid #D6CEBC;">
+          <button class="faq-q" onclick="faq(this)">
+            <span class="faq-qt">Cât durează cursul?</span>
+            <svg class="faq-ic" viewBox="0 0 20 20" fill="none"><path d="M5 8L10 13L15 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <div class="faq-a"><p class="faq-at">Ritmul e al tău. Studentele noastre termină în medie în 3–5 săptămâni. Cu acces pe viață, revii oricând la orice lecție.</p></div>
+        </div>
+        <div style="border-bottom:1px solid #D6CEBC;">
+          <button class="faq-q" onclick="faq(this)">
+            <span class="faq-qt">Există garanție de rambursare?</span>
+            <svg class="faq-ic" viewBox="0 0 20 20" fill="none"><path d="M5 8L10 13L15 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <div class="faq-a"><p class="faq-at">Da — 30 de zile, fără întrebări. Dacă nu ești mulțumită, returnăm integral suma plătită.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <div class="foot-name">Mary Boc</div>
+      <div class="foot-sub">Academie de Tunsori</div>
+      <p class="foot-desc">Cursuri online de tunsori pentru oricine îndrăznește să înceapă. Pasionat sau profesionist — toți sunt bine-veniți.</p>
+    </div>
+    <div>
+      <div class="foot-ht">Pagini</div>
+      <ul class="foot-ul">
+        <li><a href="index.html">Acasă</a></li>
+        <li><a href="curs.html">Cursul</a></li>
+        <li><a href="galerie.html">Galerie</a></li>
+        <li><a href="testimoniale.html">Testimoniale</a></li>
+        <li><a href="despre.html">Despre Mary</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-ht">Legal</div>
+      <ul class="foot-ul">
+        <li><a href="#">Termeni & Condiții</a></li>
+        <li><a href="#">Confidențialitate</a></li>
+        <li><a href="#">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-btm">
+    <p class="foot-copy">© 2025 Mary Boc. Toate drepturile rezervate.</p>
+    <p class="foot-copy">Construit cu grijă.</p>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.r');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  els.forEach(el => obs.observe(el));
+  setTimeout(() => els.forEach(el => el.classList.add('in')), 500);
+
+  function faq(btn) {
+    const a = btn.nextElementSibling;
+    const ic = btn.querySelector('.faq-ic');
+    const isOpen = a.classList.contains('open');
+    document.querySelectorAll('.faq-a.open').forEach(el => el.classList.remove('open'));
+    document.querySelectorAll('.faq-ic.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) { a.classList.add('open'); ic.classList.add('open'); }
+  }
+</script>
+</body>
+</html>

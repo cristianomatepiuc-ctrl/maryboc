@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mary Boc — De la Pasiune la Profesie</title>
+  <meta name="description" content="Cursul online de tunsori cu Mary Boc. O experiență imersivă pentru viitoarele profesioniste.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link rel="preload" as="image" href="assets/mary.jpg">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1600&q=78&auto=format&fit=crop">
+  <link rel="prefetch" href="contact.html">
+  <link rel="prefetch" href="curs.html">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ─────────────────────── BASE ─────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; }
+    html { scroll-behavior: auto; }
+    body {
+      font-family: 'Jost', system-ui, sans-serif;
+      background: #F7F5F1;
+      color: #4A3828;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    /* SVG noise overlay (static, no blend mode for perf) */
+    .grain-overlay {
+      position: fixed; inset: 0; z-index: 9998; pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ─────────────────────── NAVBAR PILL ─────────────────────── */
+    .nav {
+      position: fixed; top: 1.5rem; left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex; align-items: center; gap: 1.5rem;
+      padding: 0.55rem 0.55rem 0.55rem 1.6rem;
+      background: rgba(247, 245, 241, 0.92);
+      backdrop-filter: blur(10px) saturate(120%);
+      -webkit-backdrop-filter: blur(10px) saturate(120%);
+      border: 1px solid rgba(125, 90, 60, 0.14);
+      border-radius: 999px;
+      box-shadow: 0 12px 40px -16px rgba(26, 22, 18, 0.18), 0 2px 6px -2px rgba(125, 90, 60, 0.08);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; }
+    .nav-logo img {
+      width: 32px; height: 32px; object-fit: contain;
+      mix-blend-mode: multiply;
+      transition: transform 0.5s cubic-bezier(.4,0,.2,1);
+    }
+    .nav.shrunk .nav-logo img { transform: scale(0.85); }
+    .nav-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600; font-size: 0.95rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: #1A1612;
+    }
+    .nav-links { display: flex; gap: 1.4rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Jost', sans-serif;
+      font-weight: 400; font-size: 0.78rem;
+      letter-spacing: 0.06em; color: #2C1F15;
+      text-decoration: none;
+      position: relative;
+      padding: 0.35rem 0.1rem;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: #7D5A3C;
+      transition: width 0.4s cubic-bezier(.4,0,.2,1);
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      font-family: 'Jost', sans-serif;
+      font-weight: 500; font-size: 0.74rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      background: #1A1612; color: #F7F5F1;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background 0.3s ease, transform 0.3s cubic-bezier(.4,0,.2,1);
+    }
+    .nav-cta:hover { background: #7D5A3C; transform: translateY(-1px); }
+
+    @media (max-width: 1100px) { .nav-links { display: none; } }
+    @media (max-width: 600px) {
+      .nav { top: 0.75rem; padding: 0.45rem 0.45rem 0.45rem 1rem; gap: 0.8rem; }
+      .nav-name { font-size: 0.85rem; }
+      .nav-cta { padding: 0.55rem 1rem; font-size: 0.68rem; }
+    }
+
+    /* ─────────────────────── PROGRESS DOTS ─────────────────────── */
+    .progress {
+      position: fixed; top: 50%; right: 1.75rem;
+      transform: translateY(-50%);
+      z-index: 150;
+      display: flex; flex-direction: column; gap: 0.85rem;
+    }
+    .progress-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1.5px solid rgba(125, 90, 60, 0.45);
+      cursor: pointer;
+      transition: background 0.4s cubic-bezier(.4,0,.2,1), border-color 0.4s, transform 0.4s cubic-bezier(.4,0,.2,1);
+    }
+    .progress-dot.active {
+      background: #7D5A3C; border-color: #7D5A3C;
+      transform: scale(1.3);
+    }
+    .progress-dot.dark { border-color: rgba(247, 245, 241, 0.5); }
+    .progress-dot.dark.active { background: #B8935E; border-color: #B8935E; }
+    @media (max-width: 768px) { .progress { display: none; } }
+
+    /* ─────────────────────── SLIDE BASE ─────────────────────── */
+    .slide {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* ─────────────────────── SLIDE 1 — HERO (cream cinematic) ─────────────────────── */
+    .s1 {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      align-items: center;
+      gap: 3rem;
+      padding: 0 5rem 0 6rem;
+      background: #F7F5F1;
+      overflow: hidden;
+    }
+    .s1-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1600&q=78&auto=format&fit=crop');
+      background-size: cover; background-position: center;
+      opacity: 0.18;
+      filter: sepia(0.35) saturate(0.7) contrast(0.95);
+      z-index: 0;
+      transform: scale(1.02) translateZ(0);
+    }
+    .s1-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(110deg, rgba(247,245,241,0.95) 0%, rgba(237,230,214,0.78) 42%, rgba(237,230,214,0.5) 72%, rgba(247,245,241,0.85) 100%);
+      z-index: 1;
+    }
+    /* Letterbox bars for cinematic frame */
+    .s1::before, .s1::after {
+      content: ''; position: absolute; left: 0; right: 0;
+      height: 1px; background: rgba(125, 90, 60, 0.32);
+      z-index: 5;
+    }
+    .s1::before { top: 5.5rem; }
+    .s1::after  { bottom: 4.25rem; }
+    /* Vertical side label — film-poster spine */
+    .s1-spine {
+      position: absolute; top: 50%; left: 1.6rem;
+      transform: translateY(-50%) rotate(180deg);
+      writing-mode: vertical-rl;
+      z-index: 4;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.42em; text-transform: uppercase;
+      color: rgba(90, 66, 50, 0.68);
+    }
+    .s1-spine::before {
+      content: ''; display: block; width: 1px; height: 60px;
+      background: rgba(125, 90, 60, 0.4);
+      margin: 0 auto 1.4rem;
+    }
+    .s1-content { position: relative; z-index: 2; max-width: 38rem; }
+    .s1-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      margin-bottom: 2.5rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: #7D5A3C;
+    }
+    .s1-eyebrow::before {
+      content: ''; width: 38px; height: 1px;
+      background: #7D5A3C;
+    }
+    .s1-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(3.6rem, 9vw, 9rem);
+      font-weight: 500; line-height: 0.92;
+      letter-spacing: -0.035em;
+      color: #1F1812;
+      margin-bottom: 2.25rem;
+    }
+    .s1-title em {
+      font-style: italic; font-weight: 400;
+      color: #7D5A3C;
+    }
+    .s1-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+      line-height: 1.55;
+      color: #4A3828;
+      max-width: 30rem;
+      margin: 0 0 1.5rem;
+      padding-left: 1.5rem;
+      border-left: 1px solid rgba(125, 90, 60, 0.55);
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .s1-title .word {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+    }
+    .s1-title .word > span {
+      display: inline-block;
+      transform: translateY(105%);
+      will-change: transform;
+    }
+    .s1-sub {
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+      line-height: 1.75;
+      color: #4A3828;
+      max-width: 28rem;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .s1-actions { display: flex; gap: 1rem; align-items: center; opacity: 0; transform: translateY(20px); }
+    .s1-btn {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500; font-size: 0.78rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      background: #1F1812; color: #F7F5F1;
+      padding: 1.05rem 2.1rem;
+      text-decoration: none;
+      transition: background 0.4s cubic-bezier(.4,0,.2,1), transform 0.4s cubic-bezier(.4,0,.2,1);
+      border: none;
+    }
+    .s1-btn:hover { background: #7D5A3C; transform: translateY(-2px); }
+    .s1-btn svg { transition: transform 0.4s cubic-bezier(.4,0,.2,1); }
+    .s1-btn:hover svg { transform: translateX(4px); }
+    .s1-link {
+      font-family: 'Jost', sans-serif;
+      font-weight: 500; font-size: 0.78rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: #5A4232;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(125, 90, 60, 0.4);
+      padding-bottom: 3px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .s1-link:hover { color: #7D5A3C; border-color: #7D5A3C; }
+
+    /* Mary photo with 3D tilt */
+    .s1-photo-wrap {
+      position: relative; z-index: 2;
+      perspective: 1400px;
+      align-self: stretch;
+      display: flex; align-items: center; justify-content: center;
+      padding: 3rem 0;
+    }
+    .s1-photo {
+      position: relative;
+      width: clamp(300px, 36vw, 520px);
+      height: clamp(440px, 72vh, 720px);
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(.4,0,.2,1);
+      will-change: transform;
+    }
+    .s1-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 8%;
+      filter: contrast(1.04) saturate(0.96);
+    }
+    .s1-photo::before {
+      content: '';
+      position: absolute; inset: -22px -22px 22px 22px;
+      border: 1px solid rgba(125, 90, 60, 0.5);
+      transform: translateZ(-40px);
+      pointer-events: none;
+    }
+    .s1-photo::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(31, 24, 18, 0.32), rgba(31, 24, 18, 0) 38%);
+      pointer-events: none;
+    }
+    .s1-photo-tag {
+      position: absolute;
+      bottom: -22px; left: -22px;
+      background: #F7F5F1;
+      padding: 0.95rem 1.4rem;
+      transform: translateZ(40px);
+      box-shadow: 0 18px 48px -14px rgba(26, 22, 18, 0.7), 0 4px 12px -3px rgba(125, 90, 60, 0.18);
+    }
+    .s1-photo-tag-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600; font-size: 1rem;
+      color: #1A1612; line-height: 1.1;
+    }
+    .s1-photo-tag-role {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: #7D5A3C;
+      margin-top: 4px;
+    }
+
+    /* Scissors SVG bottom right */
+    .s1-scissors {
+      position: absolute;
+      bottom: 2.25rem; right: 6rem;
+      z-index: 3;
+      width: 110px; height: 110px;
+      opacity: 0.85;
+    }
+    .s1-scissors svg { width: 100%; height: 100%; }
+    .scissor-blade-top { transform-origin: 60px 70px; }
+    .scissor-blade-bot { transform-origin: 60px 70px; }
+
+    /* Scroll cue */
+    .s1-cue {
+      position: absolute;
+      bottom: 2rem; left: 4rem;
+      z-index: 3;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .s1-cue-text {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.66rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(90, 66, 50, 0.7);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+    .s1-cue-line {
+      width: 1px; height: 80px;
+      background: linear-gradient(to bottom, rgba(125, 90, 60, 0) 0%, rgba(125, 90, 60, 0.7) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .s1-cue-line::after {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 30%;
+      background: linear-gradient(to bottom, transparent, #7D5A3C);
+      animation: cue-flow 2.4s cubic-bezier(.4,0,.2,1) infinite;
+      will-change: transform;
+    }
+    @keyframes cue-flow {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(333%); }
+    }
+
+    @media (max-width: 1000px) {
+      .s1 { grid-template-columns: 1fr; padding: 7rem 1.75rem 5rem; gap: 2.5rem; min-height: 100dvh; }
+      .s1-photo-wrap { padding: 0; }
+      .s1-photo { width: 75vw; height: 60vh; max-width: 360px; max-height: 480px; }
+      .s1-scissors { display: none; }
+      .s1-cue { display: none; }
+    }
+
+    /* ─────────────────────── SLIDE 2 — KINETIC (cream-2) ─────────────────────── */
+    .s2 {
+      background: #EDE6D6;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 6rem 0;
+      gap: 4rem;
+    }
+    .s2-blobs {
+      position: absolute; inset: 0; pointer-events: none;
+      overflow: hidden; z-index: 0;
+      background:
+        radial-gradient(ellipse 580px 460px at 0% 18%, rgba(125, 90, 60, 0.18), transparent 70%),
+        radial-gradient(ellipse 620px 520px at 100% 88%, rgba(184, 147, 94, 0.20), transparent 70%);
+    }
+    .blob, .blob-1, .blob-2, .blob-3 { display: none; }
+    @keyframes blob-drift-1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(80px, -60px) scale(1.12); }
+      66% { transform: translate(-40px, 80px) scale(0.92); }
+    }
+    @keyframes blob-drift-2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      40% { transform: translate(-100px, -50px) scale(1.08); }
+      70% { transform: translate(60px, 40px) scale(0.95); }
+    }
+    @keyframes blob-drift-3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-120px, -90px) scale(1.18); }
+    }
+
+    .s2-marquee {
+      position: relative; z-index: 2;
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 1.5rem 0;
+      border-top: 1px solid rgba(125, 90, 60, 0.28);
+      border-bottom: 1px solid rgba(125, 90, 60, 0.28);
+    }
+    .marquee-track {
+      display: inline-block;
+      will-change: transform;
+    }
+    .marquee-track span {
+      display: inline-block;
+      padding: 0 2.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(4rem, 11vw, 10rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #1F1812;
+      vertical-align: middle;
+    }
+    .marquee-track .dot {
+      display: inline-block;
+      width: 14px; height: 14px;
+      background: #7D5A3C;
+      border-radius: 50%;
+      margin: 0 1.5rem;
+      vertical-align: middle;
+      transform: translateY(-0.4em);
+    }
+    .marquee-track .outline {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(31, 24, 18, 0.55);
+    }
+
+    .s2-counter-wrap {
+      position: relative; z-index: 2;
+      text-align: center;
+    }
+    .s2-counter {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: clamp(7rem, 18vw, 18rem);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: #7D5A3C;
+      display: inline-block;
+    }
+    .s2-counter sup {
+      font-size: 0.4em;
+      vertical-align: 0.6em;
+      margin-left: -0.1em;
+      color: #1F1812;
+    }
+    .s2-caption {
+      margin-top: 1.5rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.32em; text-transform: uppercase;
+      color: #5A4232;
+    }
+
+    @media (max-width: 768px) {
+      .marquee-track span { font-size: 18vw; padding: 0 1.5rem; }
+      .marquee-track .dot { width: 10px; height: 10px; margin: 0 1rem; }
+    }
+
+    /* ─────────────────────── SLIDE 3 — COURSE PIN ─────────────────────── */
+    .s3 {
+      background: #F7F5F1;
+      overflow: hidden;
+      min-height: 100dvh;
+    }
+    .s3-track {
+      display: flex;
+      width: 400%;
+      height: 100dvh;
+      will-change: transform;
+    }
+    .s3-panel {
+      flex: 0 0 100vw;
+      height: 100dvh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding: 0 6rem;
+      position: relative;
+    }
+    .s3-panel:nth-child(even) { background: #EDE6D6; }
+    .s3-panel:nth-child(1) { background: #F7F5F1; }
+    .s3-panel:nth-child(3) { background: #F7F5F1; }
+    .s3-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(10rem, 28vw, 28rem);
+      line-height: 0.85;
+      letter-spacing: -0.06em;
+      color: #1A1612;
+      position: relative;
+    }
+    .s3-num em {
+      font-style: italic;
+      color: #7D5A3C;
+    }
+    .s3-content { padding: 2rem 0; }
+    .s3-tag {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: #7D5A3C;
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.7rem;
+    }
+    .s3-tag::before {
+      content: ''; width: 28px; height: 1px; background: #7D5A3C;
+    }
+    .s3-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      line-height: 1;
+      letter-spacing: -0.025em;
+      color: #1A1612;
+      margin-bottom: 1.5rem;
+    }
+    .s3-title em { font-style: italic; font-weight: 400; }
+    .s3-body {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: #4A3828;
+      max-width: 28rem;
+      margin-bottom: 2rem;
+    }
+    .s3-bullets {
+      list-style: none;
+      display: flex; flex-direction: column;
+      gap: 0.6rem;
+    }
+    .s3-bullets li {
+      display: flex; gap: 0.8rem; align-items: baseline;
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: 0.92rem;
+      color: #2C1F15;
+    }
+    .s3-bullets li::before {
+      content: '—'; color: #7D5A3C; font-weight: 500;
+    }
+    .s3-deco {
+      position: absolute;
+      bottom: 3rem; right: 4rem;
+      width: 140px; height: 140px;
+      opacity: 0.6;
+    }
+    .s3-deco svg { width: 100%; height: 100%; }
+    .s3-progress {
+      position: absolute;
+      bottom: 3rem; left: 6rem;
+      display: flex; gap: 0.75rem; align-items: center;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: #7A6858;
+    }
+    .s3-progress-bar {
+      width: 80px; height: 1px; background: rgba(125, 90, 60, 0.25);
+      position: relative;
+    }
+    .s3-progress-bar::after {
+      content: ''; position: absolute; top: 0; left: 0; height: 100%;
+      width: var(--p, 25%); background: #7D5A3C;
+      transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    }
+
+    @media (max-width: 900px) {
+      .s3 { min-height: auto; }
+      .s3-track {
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        transform: none !important;
+      }
+      .s3-panel {
+        flex: 0 0 auto;
+        width: 100%;
+        height: auto;
+        min-height: 100dvh;
+        grid-template-columns: 1fr;
+        padding: 5rem 1.75rem;
+        gap: 1.5rem;
+      }
+      .s3-num { font-size: 36vw; }
+      .s3-deco { width: 80px; height: 80px; bottom: 2rem; right: 1.75rem; }
+      .s3-progress { left: 1.75rem; bottom: 2rem; }
+    }
+
+    /* ─────────────────────── SLIDE 4 — MARY ─────────────────────── */
+    .s4 {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: stretch;
+      background: #F7F5F1;
+    }
+    .s4-photo {
+      position: relative;
+      overflow: hidden;
+    }
+    .s4-photo-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 8%;
+      will-change: transform;
+      transform-origin: center center;
+      filter: contrast(1.05) saturate(0.95);
+    }
+    .s4-photo::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(26,22,18,0) 60%, rgba(247,245,241,0.4) 100%);
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+    .s4-photo-tag {
+      position: absolute;
+      bottom: 2.5rem; left: 2.5rem;
+      z-index: 2;
+      color: #F7F5F1;
+    }
+    .s4-photo-tag-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-style: italic;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+    .s4-photo-tag-role {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.66rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(247, 245, 241, 0.78);
+      margin-top: 0.5rem;
+    }
+    .s4-content {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 5rem 5rem 4rem;
+    }
+    .s4-tag {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: #7D5A3C;
+      margin-bottom: 2rem;
+      display: flex; align-items: center; gap: 0.7rem;
+    }
+    .s4-tag::before {
+      content: ''; width: 28px; height: 1px; background: #7D5A3C;
+    }
+    .s4-counters {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(125, 90, 60, 0.18);
+    }
+    .s4-counter {
+      display: flex; flex-direction: column; gap: 0.4rem;
+    }
+    .s4-counter-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: clamp(2.6rem, 4vw, 3.6rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #1A1612;
+    }
+    .s4-counter-num sup { color: #7D5A3C; font-size: 0.5em; vertical-align: 0.5em; margin-left: 0.05em; }
+    .s4-counter-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: #7A6858;
+    }
+    .s4-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+      line-height: 1.35;
+      color: #1A1612;
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.01em;
+      position: relative;
+      overflow: hidden;
+    }
+    .s4-quote-inner {
+      display: block;
+      will-change: clip-path;
+      clip-path: inset(0 100% 0 0);
+    }
+    .s4-quote-author {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: #7D5A3C;
+      margin-bottom: 2.5rem;
+      display: block;
+    }
+    .s4-link {
+      font-family: 'Jost', sans-serif;
+      font-weight: 500; font-size: 0.78rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #1A1612;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      align-self: flex-start;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid #1A1612;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .s4-link:hover { color: #7D5A3C; border-color: #7D5A3C; }
+    .s4-link svg { transition: transform 0.4s cubic-bezier(.4,0,.2,1); }
+    .s4-link:hover svg { transform: translateX(4px); }
+
+    @media (max-width: 1000px) {
+      .s4 { grid-template-columns: 1fr; }
+      .s4-photo { height: 60vh; }
+      .s4-content { padding: 4rem 1.75rem; }
+      .s4-counters { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    }
+
+    /* ─────────────────────── SLIDE 5 — TESTIMONIAL COVERFLOW (cream-2) ─────────────────────── */
+    .s5 {
+      background: #EDE6D6;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 7rem 2rem;
+    }
+    .s5-bg {
+      position: absolute; inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 540px 480px at 0% 20%, rgba(125, 90, 60, 0.16), transparent 70%),
+        radial-gradient(ellipse 600px 540px at 100% 90%, rgba(184, 147, 94, 0.18), transparent 70%);
+    }
+
+    .s5-head {
+      position: relative; z-index: 2;
+      text-align: center;
+      margin-bottom: 4rem;
+      max-width: 38rem;
+    }
+    .s5-tag {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: #7D5A3C;
+      margin-bottom: 1.5rem;
+    }
+    .s5-tag::before {
+      content: ''; width: 38px; height: 1px;
+      background: #7D5A3C;
+    }
+    .s5-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: #1F1812;
+    }
+    .s5-title em { font-style: italic; font-weight: 400; color: #7D5A3C; }
+    .s5-stage {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 1200px;
+      perspective: 1600px;
+      height: 480px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .s5-card {
+      position: absolute;
+      width: 360px;
+      padding: 3rem 2.5rem;
+      background: #FAF7F0;
+      border: 1px solid rgba(125, 90, 60, 0.18);
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(.4,0,.2,1), opacity 0.7s cubic-bezier(.4,0,.2,1), z-index 0s;
+      will-change: transform, opacity;
+    }
+    .s5-card-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.3rem;
+      line-height: 1.45;
+      color: #1A1612;
+      margin-bottom: 2rem;
+      letter-spacing: -0.01em;
+    }
+    .s5-card-quote::before {
+      content: '"';
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 4rem;
+      line-height: 0.5;
+      color: #7D5A3C;
+      margin-bottom: 1rem;
+    }
+    .s5-card-divider {
+      width: 30px; height: 1px;
+      background: #7D5A3C;
+      margin-bottom: 1.25rem;
+    }
+    .s5-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: #1A1612;
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.02em;
+    }
+    .s5-card-role {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.66rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: #7D5A3C;
+    }
+    .s5-controls {
+      position: relative; z-index: 2;
+      margin-top: 3rem;
+      display: flex; gap: 1.25rem;
+      align-items: center;
+    }
+    .s5-arrow {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(125, 90, 60, 0.55);
+      background: transparent;
+      color: #7D5A3C;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s cubic-bezier(.4,0,.2,1);
+    }
+    .s5-arrow:hover {
+      background: #7D5A3C; color: #FAF7F0;
+      border-color: #7D5A3C;
+      transform: translateY(-2px);
+    }
+    .s5-dots {
+      display: flex; gap: 0.5rem;
+      margin: 0 1rem;
+    }
+    .s5-dot {
+      width: 28px; height: 2px;
+      background: rgba(125, 90, 60, 0.3);
+      cursor: pointer;
+      transition: background 0.4s;
+    }
+    .s5-dot.active { background: #7D5A3C; }
+
+    @media (max-width: 768px) {
+      .s5-stage { height: 420px; }
+      .s5-card { width: 78vw; padding: 2.25rem 1.5rem; }
+      .s5-card-quote { font-size: 1.05rem; }
+    }
+
+    /* ─────────────────────── SLIDE 6 — PRICING (warm cream emphasis) ─────────────────────── */
+    .s6 {
+      background: #E0D4BC;
+      display: flex; align-items: center; justify-content: center;
+      padding: 6rem 2rem;
+    }
+    .s6-bg {
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 600px 540px at 0% 10%, rgba(125, 90, 60, 0.22), transparent 70%),
+        radial-gradient(ellipse 680px 600px at 100% 90%, rgba(184, 147, 94, 0.20), transparent 70%);
+    }
+    .s6-bg::before, .s6-bg::after { content: none; }
+    .s6-card {
+      position: relative; z-index: 2;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      padding: 4rem 3rem;
+      background: rgba(250, 247, 240, 0.5);
+      border: 1px solid rgba(125, 90, 60, 0.22);
+    }
+    .s6-tag {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.32em; text-transform: uppercase;
+      color: #7D5A3C;
+      margin-bottom: 1.5rem;
+    }
+    .s6-old {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.15rem;
+      color: rgba(74, 56, 40, 0.55);
+      text-decoration: line-through;
+      text-decoration-color: rgba(125, 90, 60, 0.65);
+      margin-bottom: 0.4rem;
+    }
+    .s6-price-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.4rem;
+      margin-bottom: 0.8rem;
+      color: #7D5A3C;
+    }
+    .s6-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: clamp(5rem, 11vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+    }
+    .s6-currency {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.4rem, 2vw, 1.8rem);
+      color: #5A4232;
+    }
+    .s6-sub {
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: 0.92rem;
+      color: #5A4232;
+      margin-bottom: 2.5rem;
+    }
+    .s6-list {
+      list-style: none;
+      display: flex; flex-direction: column;
+      gap: 0;
+      margin-bottom: 3rem;
+      text-align: left;
+    }
+    .s6-list li {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 0;
+      border-top: 1px solid rgba(125, 90, 60, 0.22);
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: 0.92rem;
+      color: #2C1F15;
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    .s6-list li:last-child {
+      border-bottom: 1px solid rgba(125, 90, 60, 0.22);
+    }
+    .s6-list-icon {
+      width: 22px; height: 22px;
+      border: 1px solid #7D5A3C;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: #7D5A3C;
+    }
+    .s6-cta-wrap {
+      display: flex; justify-content: center;
+    }
+    .s6-cta {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500; font-size: 0.82rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      background: #1F1812; color: #FAF7F0;
+      padding: 1.15rem 2.4rem;
+      text-decoration: none;
+      border: none;
+      transition: background 0.4s cubic-bezier(.4,0,.2,1), transform 0.3s cubic-bezier(.4,0,.2,1);
+      position: relative;
+      will-change: transform;
+    }
+    .s6-cta:hover { background: #7D5A3C; }
+    .s6-cta svg { transition: transform 0.4s cubic-bezier(.4,0,.2,1); }
+    .s6-cta:hover svg { transform: translateX(5px); }
+
+    @media (max-width: 600px) {
+      .s6-card { padding: 3rem 1.5rem; }
+    }
+
+    /* ─────────────────────── SLIDE 7 — FINAL + FOOTER ─────────────────────── */
+    .s7 {
+      background: #F7F5F1;
+      min-height: auto;
+    }
+    .s7-final {
+      min-height: 75dvh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem;
+      position: relative;
+    }
+    .s7-tag {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.32em; text-transform: uppercase;
+      color: #7D5A3C;
+      margin-bottom: 2rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .s7-tag::before, .s7-tag::after {
+      content: ''; width: 38px; height: 1px; background: #7D5A3C;
+    }
+    .s7-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: clamp(2.8rem, 7vw, 7rem);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      color: #1A1612;
+      margin-bottom: 3rem;
+      max-width: 14ch;
+    }
+    .s7-title em { font-style: italic; font-weight: 400; color: #7D5A3C; }
+    .s7-title .word {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+    }
+    .s7-title .word > span {
+      display: inline-block;
+      transform: translateY(105%);
+      will-change: transform;
+    }
+    .s7-cta {
+      display: inline-flex; align-items: center; gap: 0.85rem;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500; font-size: 0.82rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      background: #7D5A3C; color: #F7F5F1;
+      padding: 1.2rem 2.6rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background 0.4s cubic-bezier(.4,0,.2,1), transform 0.4s cubic-bezier(.4,0,.2,1);
+    }
+    .s7-cta:hover { background: #1A1612; transform: translateY(-2px); }
+    .s7-cta svg { transition: transform 0.4s cubic-bezier(.4,0,.2,1); }
+    .s7-cta:hover svg { transform: translateX(5px); }
+
+    /* Footer — warm chocolate (still in the cream palette family, not pure black) */
+    .foot {
+      background: #2C1F15;
+      padding: 5rem 3rem 2rem;
+      position: relative;
+    }
+    .foot-grid {
+      max-width: 1240px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(247, 245, 241, 0.08);
+      margin-bottom: 2rem;
+    }
+    .foot-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(247, 245, 241, 0.92);
+      margin-bottom: 4px;
+    }
+    .foot-brand-sub {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(184, 147, 94, 0.7);
+      margin-bottom: 1.5rem;
+    }
+    .foot-brand-desc {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: rgba(247, 245, 241, 0.55);
+      max-width: 22rem;
+    }
+    .foot-h {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(184, 147, 94, 0.85);
+      margin-bottom: 1.4rem;
+    }
+    .foot-ul { list-style: none; }
+    .foot-ul li { margin-bottom: 0.65rem; }
+    .foot-ul a {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: rgba(247, 245, 241, 0.65);
+      text-decoration: none;
+      transition: color 0.3s, padding-left 0.4s cubic-bezier(.4,0,.2,1);
+    }
+    .foot-ul a:hover {
+      color: #B8935E;
+      padding-left: 6px;
+    }
+    .foot-bottom {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .foot-copy {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 300;
+      color: rgba(247, 245, 241, 0.28);
+    }
+    .foot-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.84rem;
+      color: rgba(184, 147, 94, 0.5);
+    }
+
+    @media (max-width: 900px) {
+      .foot { padding: 4rem 1.5rem 2rem; }
+      .foot-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 560px) {
+      .foot-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    /* Pause animations on offscreen sections — set by IntersectionObserver */
+    .slide.offscreen .blob,
+    .slide.offscreen .s5-bg::before,
+    .slide.offscreen .s5-bg::after,
+    .slide.offscreen .s1-cue-line::after,
+    .slide.offscreen .scissor-blade-top,
+    .slide.offscreen .scissor-blade-bot { animation-play-state: paused; }
+
+    /* ─────────────────────── REDUCED MOTION ─────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .blob { display: none; }
+      .marquee-track { animation: none !important; }
+      .s1-cue-line::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Grain overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Progress dots -->
+  <nav class="progress" aria-label="Slide progress">
+    <button class="progress-dot active" data-slide="0" aria-label="Slide 1"></button>
+    <button class="progress-dot" data-slide="1" aria-label="Slide 2"></button>
+    <button class="progress-dot" data-slide="2" aria-label="Slide 3"></button>
+    <button class="progress-dot" data-slide="3" aria-label="Slide 4"></button>
+    <button class="progress-dot" data-slide="4" aria-label="Slide 5"></button>
+    <button class="progress-dot" data-slide="5" aria-label="Slide 6"></button>
+    <button class="progress-dot" data-slide="6" aria-label="Slide 7"></button>
+  </nav>
+
+  <!-- Navbar -->
+  <header class="nav" id="nav">
+    <a href="index.html" class="nav-logo" aria-label="Mary Boc">
+      <img src="assets/logo.png" alt="Mary Boc" decoding="async">
+      <span class="nav-name">Mary Boc</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Acasă</a></li>
+      <li><a href="curs.html">Curs</a></li>
+      <li><a href="galerie.html">Galerie</a></li>
+      <li><a href="testimoniale.html">Testimoniale</a></li>
+      <li><a href="despre.html">Despre</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Înscrie-te</a>
+  </header>
+
+  <!-- ─────────────────────── SLIDE 1 — HERO ─────────────────────── -->
+  <section class="slide s1" data-slide-index="0" data-theme="light">
+    <div class="s1-bg" aria-hidden="true"></div>
+    <div class="s1-overlay" aria-hidden="true"></div>
+
+    <!-- Vertical spine label, film-poster style -->
+    <div class="s1-spine" aria-hidden="true">Mary Boc · Volumul I · MMXXVI</div>
+
+    <div class="s1-content">
+      <div class="s1-eyebrow">Curs Online · România</div>
+      <h1 class="s1-title" id="s1-title">
+        <span class="word"><span>De</span></span>
+        <span class="word"><span>la</span></span>
+        <span class="word"><span><em>Pasiune</em></span></span>
+        <br>
+        <span class="word"><span>la</span></span>
+        <span class="word"><span><em>Profesie</em></span></span>
+      </h1>
+      <p class="s1-quote" id="s1-quote">
+        „Tunsoarea nu e o tehnică — e o conversație între mâna care taie și femeia care, după, se vede pentru prima dată."
+      </p>
+      <p class="s1-sub" id="s1-sub">
+        O experiență ghidată de Mary Boc pentru femeile care vor să transforme arta tunsorii într-o carieră independentă. De acasă, în ritmul tău.
+      </p>
+      <div class="s1-actions" id="s1-actions">
+        <a href="curs.html" class="s1-btn">
+          Începe Cursul
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M1 7H13M13 7L7.5 1.5M13 7L7.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <a href="despre.html" class="s1-link">Cunoaște-o pe Mary</a>
+      </div>
+    </div>
+
+    <div class="s1-photo-wrap">
+      <div class="s1-photo" id="s1-photo">
+        <img src="assets/mary.jpg" alt="Mary Boc" decoding="async" fetchpriority="high">
+        <div class="s1-photo-tag">
+          <div class="s1-photo-tag-name">Mary Boc</div>
+          <div class="s1-photo-tag-role">Hairstylist · Mentor</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated scissors -->
+    <div class="s1-scissors" aria-hidden="true">
+      <svg viewBox="0 0 120 120" fill="none">
+        <circle class="scissor-blade-top" cx="36" cy="32" r="14" stroke="#7D5A3C" stroke-width="1.5"/>
+        <circle class="scissor-blade-bot" cx="36" cy="88" r="14" stroke="#7D5A3C" stroke-width="1.5"/>
+        <line class="scissor-blade-top" x1="46" y1="38" x2="100" y2="68" stroke="#7D5A3C" stroke-width="1.5" stroke-linecap="round"/>
+        <line class="scissor-blade-bot" x1="46" y1="82" x2="100" y2="68" stroke="#7D5A3C" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="100" cy="68" r="2" fill="#7D5A3C"/>
+      </svg>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="s1-cue" aria-hidden="true">
+      <span class="s1-cue-text">Scroll</span>
+      <span class="s1-cue-line"></span>
+    </div>
+  </section>
+
+  <!-- ─────────────────────── SLIDE 2 — KINETIC ─────────────────────── -->
+  <section class="slide s2" data-slide-index="1" data-theme="light">
+    <div class="s2-blobs" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <div class="s2-marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee">
+        <span><em>Orice</em> femeie poate tunde</span>
+        <span class="dot"></span>
+        <span class="outline">Nu orice femeie poate face-o bine</span>
+        <span class="dot"></span>
+        <span><em>Tu</em> poți</span>
+        <span class="dot"></span>
+        <span><em>Orice</em> femeie poate tunde</span>
+        <span class="dot"></span>
+        <span class="outline">Nu orice femeie poate face-o bine</span>
+        <span class="dot"></span>
+        <span><em>Tu</em> poți</span>
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <div class="s2-counter-wrap">
+      <div class="s2-counter">
+        <span id="s2-count">0</span><sup>+</sup>
+      </div>
+      <div class="s2-caption">Studente formate</div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────── SLIDE 3 — COURSE PIN ─────────────────────── -->
+  <section class="slide s3" id="s3" data-slide-index="2" data-theme="light">
+    <div class="s3-track" id="s3-track">
+
+      <!-- PANEL 1 -->
+      <div class="s3-panel">
+        <div class="s3-num">0<em>1</em></div>
+        <div class="s3-content">
+          <div class="s3-tag">Modul Unu</div>
+          <h2 class="s3-title"><em>Bazele.</em> Fundamentul oricărei tunsori reușite.</h2>
+          <p class="s3-body">Înveți anatomia părului, secționarea corectă, postura mâinii și ținerea forfecii. Înainte de orice tehnică, claritate.</p>
+          <ul class="s3-bullets">
+            <li>Studiul structurii și densității părului</li>
+            <li>Secționare orizontală și verticală</li>
+            <li>Ținerea ergonomică a uneltelor</li>
+          </ul>
+        </div>
+        <div class="s3-deco" aria-hidden="true">
+          <svg viewBox="0 0 140 140" fill="none">
+            <circle cx="70" cy="70" r="60" stroke="#7D5A3C" stroke-width="1" id="deco1-c1" stroke-dasharray="377" stroke-dashoffset="377"/>
+            <circle cx="70" cy="70" r="40" stroke="#7D5A3C" stroke-width="1" id="deco1-c2" stroke-dasharray="251" stroke-dashoffset="251"/>
+            <circle cx="70" cy="70" r="20" stroke="#7D5A3C" stroke-width="1" id="deco1-c3" stroke-dasharray="125" stroke-dashoffset="125"/>
+          </svg>
+        </div>
+        <div class="s3-progress"><span>Modul</span><span class="s3-progress-bar" style="--p: 25%"></span><span>01 / 04</span></div>
+      </div>
+
+      <!-- PANEL 2 -->
+      <div class="s3-panel">
+        <div class="s3-num">0<em>2</em></div>
+        <div class="s3-content">
+          <div class="s3-tag">Modul Doi</div>
+          <h2 class="s3-title"><em>Tehnica.</em> Tăieturi clasice. Precizie modernă.</h2>
+          <p class="s3-body">Bob, lung gradat, layere texturizate — fiecare tunsoare descompusă în pași clari, cu perspective live și unghi-detail.</p>
+          <ul class="s3-bullets">
+            <li>Bob clasic și deconstruit</li>
+            <li>Layere lungi cu textură</li>
+            <li>Bretoane și framing facial</li>
+          </ul>
+        </div>
+        <div class="s3-deco" aria-hidden="true">
+          <svg viewBox="0 0 140 140" fill="none">
+            <line x1="20" y1="120" x2="120" y2="20" stroke="#7D5A3C" stroke-width="1" id="deco2-l1" stroke-dasharray="142" stroke-dashoffset="142"/>
+            <line x1="20" y1="70" x2="120" y2="70" stroke="#7D5A3C" stroke-width="1" id="deco2-l2" stroke-dasharray="100" stroke-dashoffset="100"/>
+            <line x1="70" y1="20" x2="70" y2="120" stroke="#7D5A3C" stroke-width="1" id="deco2-l3" stroke-dasharray="100" stroke-dashoffset="100"/>
+            <line x1="20" y1="20" x2="120" y2="120" stroke="#7D5A3C" stroke-width="1" id="deco2-l4" stroke-dasharray="142" stroke-dashoffset="142"/>
+          </svg>
+        </div>
+        <div class="s3-progress"><span>Modul</span><span class="s3-progress-bar" style="--p: 50%"></span><span>02 / 04</span></div>
+      </div>
+
+      <!-- PANEL 3 -->
+      <div class="s3-panel">
+        <div class="s3-num">0<em>3</em></div>
+        <div class="s3-content">
+          <div class="s3-tag">Modul Trei</div>
+          <h2 class="s3-title"><em>Stilul.</em> Citirea formei feței și a personalității.</h2>
+          <p class="s3-body">Cum alegi tunsoarea care îți respectă clienta. Lecții despre proporție, lumină, vârstă, lifestyle — și încredere reciprocă.</p>
+          <ul class="s3-bullets">
+            <li>Forme de față și echilibru vizual</li>
+            <li>Conversația de consultație</li>
+            <li>Adaptarea la stilul de viață</li>
+          </ul>
+        </div>
+        <div class="s3-deco" aria-hidden="true">
+          <svg viewBox="0 0 140 140" fill="none" id="deco3-svg">
+            <circle cx="20" cy="70" r="3" fill="#7D5A3C"/>
+            <circle cx="50" cy="70" r="3" fill="#7D5A3C"/>
+            <circle cx="80" cy="70" r="3" fill="#7D5A3C"/>
+            <circle cx="110" cy="70" r="3" fill="#7D5A3C"/>
+            <circle cx="35" cy="40" r="3" fill="#B8935E"/>
+            <circle cx="65" cy="40" r="3" fill="#B8935E"/>
+            <circle cx="95" cy="40" r="3" fill="#B8935E"/>
+            <circle cx="35" cy="100" r="3" fill="#B8935E"/>
+            <circle cx="65" cy="100" r="3" fill="#B8935E"/>
+            <circle cx="95" cy="100" r="3" fill="#B8935E"/>
+          </svg>
+        </div>
+        <div class="s3-progress"><span>Modul</span><span class="s3-progress-bar" style="--p: 75%"></span><span>03 / 04</span></div>
+      </div>
+
+      <!-- PANEL 4 -->
+      <div class="s3-panel">
+        <div class="s3-num">0<em>4</em></div>
+        <div class="s3-content">
+          <div class="s3-tag">Modul Patru</div>
+          <h2 class="s3-title"><em>Practica.</em> De la tu pe cap, la primul tău client.</h2>
+          <p class="s3-body">Săptămâni de exerciții ghidate, sesiuni live cu Mary, feedback personal pe video și pașii concreți pentru lansarea în profesie.</p>
+          <ul class="s3-bullets">
+            <li>Exerciții pe păr de practică</li>
+            <li>Feedback video personal</li>
+            <li>Lansare în profesie cu ghid clar</li>
+          </ul>
+        </div>
+        <div class="s3-deco" aria-hidden="true">
+          <svg viewBox="0 0 140 140" fill="none">
+            <path id="deco4-w" d="M5 70 Q 22 40 40 70 T 75 70 T 110 70 T 135 70" stroke="#7D5A3C" stroke-width="1" fill="none" stroke-dasharray="180" stroke-dashoffset="180"/>
+            <path id="deco4-w2" d="M5 90 Q 22 60 40 90 T 75 90 T 110 90 T 135 90" stroke="#B8935E" stroke-width="1" fill="none" stroke-dasharray="180" stroke-dashoffset="180"/>
+          </svg>
+        </div>
+        <div class="s3-progress"><span>Modul</span><span class="s3-progress-bar" style="--p: 100%"></span><span>04 / 04</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─────────────────────── SLIDE 4 — MARY ─────────────────────── -->
+  <section class="slide s4" data-slide-index="3" data-theme="light">
+    <div class="s4-photo">
+      <img src="assets/mary.jpg" alt="Mary Boc" class="s4-photo-img" id="s4-photo-img" decoding="async" loading="lazy">
+      <div class="s4-photo-tag">
+        <div class="s4-photo-tag-name">Mary Boc</div>
+        <div class="s4-photo-tag-role">Hairstylist · Mentor · Fondator</div>
+      </div>
+    </div>
+    <div class="s4-content">
+      <div class="s4-tag">Femeia din spatele cursului</div>
+      <div class="s4-counters">
+        <div class="s4-counter">
+          <div class="s4-counter-num" data-target="10"><span>0</span><sup>+</sup></div>
+          <div class="s4-counter-label">Ani experiență</div>
+        </div>
+        <div class="s4-counter">
+          <div class="s4-counter-num" data-target="500"><span>0</span><sup>+</sup></div>
+          <div class="s4-counter-label">Studente</div>
+        </div>
+        <div class="s4-counter">
+          <div class="s4-counter-num" data-target="3"><span>0</span></div>
+          <div class="s4-counter-label">Țări</div>
+        </div>
+      </div>
+      <blockquote class="s4-quote">
+        <span class="s4-quote-inner">Cred în femei care învață să fie independente.</span>
+      </blockquote>
+      <span class="s4-quote-author">— Mary Boc</span>
+      <a href="despre.html" class="s4-link">
+        Despre mine
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M1 7H13M13 7L7.5 1.5M13 7L7.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ─────────────────────── SLIDE 5 — TESTIMONIALS ─────────────────────── -->
+  <section class="slide s5" data-slide-index="4" data-theme="light">
+    <div class="s5-bg" aria-hidden="true"></div>
+
+    <div class="s5-head">
+      <div class="s5-tag">Studentele Mary</div>
+      <h2 class="s5-title">Povești care <em>continuă</em> dincolo de curs</h2>
+    </div>
+
+    <div class="s5-stage" id="s5-stage">
+      <div class="s5-card" data-i="0">
+        <div class="s5-card-quote">După cinci ani de încercări singură, Mary mi-a dat în trei luni structura pe care nu o aveam. Am deschis salonul meu acum.</div>
+        <div class="s5-card-divider"></div>
+        <div class="s5-card-name">Andreea Mitrache</div>
+        <div class="s5-card-role">Cluj-Napoca · Salon propriu</div>
+      </div>
+      <div class="s5-card" data-i="1">
+        <div class="s5-card-quote">M-am înscris fără speranțe mari. Am ieșit cu o profesie. Mary nu predă doar tehnică — predă încredere.</div>
+        <div class="s5-card-divider"></div>
+        <div class="s5-card-name">Ioana Damian</div>
+        <div class="s5-card-role">Brașov · Hairstylist freelance</div>
+      </div>
+      <div class="s5-card" data-i="2">
+        <div class="s5-card-quote">Cursul a fost felul în care mama, la 45 de ani, și-a permis să își schimbe complet meseria. Nu am cuvinte.</div>
+        <div class="s5-card-divider"></div>
+        <div class="s5-card-name">Raluca Popovici</div>
+        <div class="s5-card-role">Timișoara · Reconversie profesională</div>
+      </div>
+    </div>
+
+    <div class="s5-controls">
+      <button class="s5-arrow" id="s5-prev" aria-label="Anterior">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M13 7H1M1 7L6.5 1.5M1 7L6.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="s5-dots" id="s5-dots">
+        <button class="s5-dot active" data-i="0" aria-label="Mărturie 1"></button>
+        <button class="s5-dot" data-i="1" aria-label="Mărturie 2"></button>
+        <button class="s5-dot" data-i="2" aria-label="Mărturie 3"></button>
+      </div>
+      <button class="s5-arrow" id="s5-next" aria-label="Următor">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M1 7H13M13 7L7.5 1.5M13 7L7.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ─────────────────────── SLIDE 6 — PRICING ─────────────────────── -->
+  <section class="slide s6" data-slide-index="5" data-theme="light">
+    <div class="s6-bg" aria-hidden="true"></div>
+
+    <div class="s6-card" id="s6-card">
+      <div class="s6-tag">Investiție</div>
+      <div class="s6-old">499 lei</div>
+      <div class="s6-price-wrap">
+        <span class="s6-price"><span id="s6-price-num">0</span></span>
+        <span class="s6-currency">lei</span>
+      </div>
+      <div class="s6-sub">Plată unică · Acces 6 luni</div>
+
+      <ul class="s6-list" id="s6-list">
+        <li>
+          <span class="s6-list-icon">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Acces 6 luni la cursul video
+        </li>
+        <li>
+          <span class="s6-list-icon">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Sesiuni live lunar cu Mary
+        </li>
+        <li>
+          <span class="s6-list-icon">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Comunitate privată de studente
+        </li>
+        <li>
+          <span class="s6-list-icon">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Certificat de absolvire
+        </li>
+      </ul>
+
+      <div class="s6-cta-wrap">
+        <a href="contact.html" class="s6-cta" id="s6-cta">
+          Înscrie-te acum
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M1 7H13M13 7L7.5 1.5M13 7L7.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────── SLIDE 7 — FINAL + FOOTER ─────────────────────── -->
+  <section class="slide s7" data-slide-index="6" data-theme="light">
+    <div class="s7-final">
+      <div class="s7-tag">Începutul tău</div>
+      <h2 class="s7-title" id="s7-title">
+        <span class="word"><span>Următoarea</span></span>
+        <span class="word"><span>ta</span></span>
+        <span class="word"><span><em>etapă</em></span></span>
+        <br>
+        <span class="word"><span><em>începe</em></span></span>
+        <span class="word"><span>aici.</span></span>
+      </h2>
+      <a href="curs.html" class="s7-cta">
+        Începe Cursul
+        <svg width="16" height="16" viewBox="0 0 14 14" fill="none">
+          <path d="M1 7H13M13 7L7.5 1.5M13 7L7.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <footer class="foot">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-brand-name">Mary Boc</div>
+          <div class="foot-brand-sub">Academie Online</div>
+          <p class="foot-brand-desc">Cursul online de tunsori care formează femeile din România să transforme pasiunea în profesie. Învățare ghidată, comunitate, profesie.</p>
+        </div>
+        <div>
+          <div class="foot-h">Pagini</div>
+          <ul class="foot-ul">
+            <li><a href="index.html">Acasă</a></li>
+            <li><a href="curs.html">Curs</a></li>
+            <li><a href="galerie.html">Galerie</a></li>
+            <li><a href="testimoniale.html">Testimoniale</a></li>
+            <li><a href="despre.html">Despre</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="foot-h">Contact</div>
+          <ul class="foot-ul">
+            <li><a href="mailto:hello@maryboc.ro">hello@maryboc.ro</a></li>
+            <li><a href="tel:+40700000000">+40 700 000 000</a></li>
+            <li><a href="contact.html">Formular contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="foot-h">Social</div>
+          <ul class="foot-ul">
+            <li><a href="#" rel="noopener">Instagram</a></li>
+            <li><a href="#" rel="noopener">TikTok</a></li>
+            <li><a href="#" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span class="foot-copy">© 2026 Mary Boc. Toate drepturile rezervate.</span>
+        <span class="foot-mark">Făcut cu grijă în România</span>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ─────────────────────── LIBRARIES ─────────────────────── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = window.matchMedia('(max-width: 900px)').matches;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      /* ─────────── LENIS SMOOTH SCROLL ─────────── */
+      let lenis = null;
+      if (!prefersReduced) {
+        lenis = new Lenis({
+          duration: 0.55,
+          easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          smoothTouch: false,
+          wheelMultiplier: 1.1,
+          touchMultiplier: 1.5
+        });
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add(time => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      /* Pause CSS animations on offscreen sections (perf) */
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (e.isIntersecting) e.target.classList.remove('offscreen');
+            else e.target.classList.add('offscreen');
+          });
+        }, { rootMargin: '200px 0px' });
+        document.querySelectorAll('.slide').forEach(s => io.observe(s));
+      }
+
+      /* ─────────── HERO LOAD INTRO ─────────── */
+      const heroWords = document.querySelectorAll('#s1-title .word > span');
+      if (!prefersReduced) {
+        gsap.to(heroWords, {
+          y: '0%',
+          duration: 1.15,
+          stagger: 0.085,
+          ease: 'power3.out',
+          delay: 0.3
+        });
+        gsap.to('#s1-quote', {
+          opacity: 1, y: 0,
+          duration: 1.0,
+          ease: 'power2.out',
+          delay: 1.05
+        });
+        gsap.to('#s1-sub', {
+          opacity: 1, y: 0,
+          duration: 0.9,
+          ease: 'power2.out',
+          delay: 1.25
+        });
+        gsap.to('#s1-actions', {
+          opacity: 1, y: 0,
+          duration: 0.9,
+          ease: 'power2.out',
+          delay: 1.45
+        });
+      } else {
+        heroWords.forEach(w => w.style.transform = 'translateY(0)');
+        ['s1-quote','s1-sub','s1-actions'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) { el.style.opacity = 1; el.style.transform = 'none'; }
+        });
+      }
+
+      /* ─────────── HERO PHOTO 3D TILT (gated to mouse-over hero) ─────────── */
+      if (!prefersReduced && !isMobile && window.matchMedia('(hover: hover)').matches) {
+        const photo = document.getElementById('s1-photo');
+        const wrap = photo.parentElement;
+        let tx = 0, ty = 0, ctx = 0, cty = 0;
+        let tiltRunning = false, tiltRAF = null;
+        wrap.addEventListener('mouseenter', () => {
+          if (!tiltRunning) { tiltRunning = true; tilt(); }
+        });
+        wrap.addEventListener('mousemove', e => {
+          const rect = wrap.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          tx = (e.clientX - cx) / rect.width;
+          ty = (e.clientY - cy) / rect.height;
+        }, { passive: true });
+        wrap.addEventListener('mouseleave', () => { tx = 0; ty = 0; });
+        function tilt() {
+          ctx += (tx - ctx) * 0.1;
+          cty += (ty - cty) * 0.1;
+          photo.style.transform = `translate3d(0,0,0) rotateY(${ctx * 10}deg) rotateX(${-cty * 10}deg)`;
+          // stop loop when nearly idle and pointer left
+          if (Math.abs(ctx) < 0.001 && Math.abs(cty) < 0.001 && tx === 0 && ty === 0) {
+            tiltRunning = false;
+            return;
+          }
+          tiltRAF = requestAnimationFrame(tilt);
+        }
+      }
+
+      /* ─────────── SCISSORS LOOP (paused when off-hero) ─────────── */
+      if (!prefersReduced) {
+        const scissorsTl = gsap.timeline({ repeat: -1, yoyo: true });
+        scissorsTl.to('.scissor-blade-top', { rotation: -10, duration: 1.0, ease: 'power2.inOut' }, 0)
+          .to('.scissor-blade-bot', { rotation: 10, duration: 1.0, ease: 'power2.inOut' }, 0);
+        ScrollTrigger.create({
+          trigger: '.s1', start: 'top bottom', end: 'bottom top',
+          onToggle: self => self.isActive ? scissorsTl.play() : scissorsTl.pause()
+        });
+      }
+
+      /* ─────────── NAVBAR SHRINK ─────────── */
+      ScrollTrigger.create({
+        start: 'top -120',
+        end: 99999,
+        toggleClass: { className: 'shrunk', targets: '#nav' }
+      });
+
+      /* ─────────── SLIDE 2 — MARQUEE (paused when offscreen) ─────────── */
+      if (!prefersReduced) {
+        const marquee = document.getElementById('marquee');
+        marquee.innerHTML = marquee.innerHTML + marquee.innerHTML;
+        const w = marquee.scrollWidth / 2;
+        const marqueeTween = gsap.to(marquee, {
+          x: -w,
+          duration: 35,
+          ease: 'none',
+          repeat: -1
+        });
+        ScrollTrigger.create({
+          trigger: '.s2', start: 'top bottom', end: 'bottom top',
+          onToggle: self => self.isActive ? marqueeTween.play() : marqueeTween.pause()
+        });
+      }
+
+      /* ─────────── SLIDE 2 — COUNTER ─────────── */
+      const s2count = document.getElementById('s2-count');
+      ScrollTrigger.create({
+        trigger: '.s2',
+        start: 'top 70%',
+        once: true,
+        onEnter: () => {
+          gsap.to({ v: 0 }, {
+            v: 500,
+            duration: 2.2,
+            ease: 'power2.out',
+            onUpdate: function () {
+              s2count.textContent = Math.round(this.targets()[0].v);
+            }
+          });
+        }
+      });
+
+      /* ─────────── SLIDE 3 — HORIZONTAL PIN ─────────── */
+      if (!isMobile) {
+        const track = document.getElementById('s3-track');
+        const panels = track.querySelectorAll('.s3-panel');
+        const trackTravel = (panels.length - 1) * window.innerWidth;
+        // 1:1 ratio — wheel input maps directly to horizontal motion, no momentum lag
+        const pinDistance = trackTravel;
+
+        const horizTween = gsap.to(track, {
+          x: -trackTravel,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#s3',
+            start: 'top top',
+            end: () => '+=' + pinDistance,
+            scrub: true,
+            pin: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            fastScrollEnd: true
+          }
+        });
+
+        // Animate decorative SVGs as each panel comes into view
+        panels.forEach((panel, i) => {
+          ScrollTrigger.create({
+            trigger: panel,
+            containerAnimation: horizTween,
+            start: 'left center',
+            end: 'right center',
+            onEnter: () => activatePanel(i),
+            onEnterBack: () => activatePanel(i)
+          });
+        });
+
+        function activatePanel(i) {
+          if (i === 0) {
+            gsap.to('#deco1-c1', { strokeDashoffset: 0, duration: 1.2, ease: 'power2.out' });
+            gsap.to('#deco1-c2', { strokeDashoffset: 0, duration: 1.2, ease: 'power2.out', delay: 0.15 });
+            gsap.to('#deco1-c3', { strokeDashoffset: 0, duration: 1.2, ease: 'power2.out', delay: 0.3 });
+          } else if (i === 1) {
+            gsap.to('#deco2-l1', { strokeDashoffset: 0, duration: 0.9, ease: 'power2.out' });
+            gsap.to('#deco2-l2', { strokeDashoffset: 0, duration: 0.9, ease: 'power2.out', delay: 0.1 });
+            gsap.to('#deco2-l3', { strokeDashoffset: 0, duration: 0.9, ease: 'power2.out', delay: 0.2 });
+            gsap.to('#deco2-l4', { strokeDashoffset: 0, duration: 0.9, ease: 'power2.out', delay: 0.3 });
+          } else if (i === 2) {
+            gsap.from('#deco3-svg circle', { scale: 0, duration: 0.6, stagger: 0.06, ease: 'back.out(2)', transformOrigin: 'center' });
+          } else if (i === 3) {
+            gsap.to('#deco4-w', { strokeDashoffset: 0, duration: 1.4, ease: 'power2.out' });
+            gsap.to('#deco4-w2', { strokeDashoffset: 0, duration: 1.4, ease: 'power2.out', delay: 0.2 });
+          }
+        }
+      } else {
+        // Mobile: trigger SVG draws on scroll-into-view
+        const triggers = [
+          { sel: '#deco1-c1', delay: 0 },
+          { sel: '#deco1-c2', delay: 0.15 },
+          { sel: '#deco1-c3', delay: 0.3 },
+          { sel: '#deco2-l1', delay: 0 },
+          { sel: '#deco2-l2', delay: 0.1 },
+          { sel: '#deco2-l3', delay: 0.2 },
+          { sel: '#deco2-l4', delay: 0.3 },
+          { sel: '#deco4-w', delay: 0 },
+          { sel: '#deco4-w2', delay: 0.2 }
+        ];
+        triggers.forEach(t => {
+          ScrollTrigger.create({
+            trigger: t.sel,
+            start: 'top 80%',
+            once: true,
+            onEnter: () => gsap.to(t.sel, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.out', delay: t.delay })
+          });
+        });
+      }
+
+      /* ─────────── SLIDE 4 — PHOTO SCRUB ZOOM + COUNTERS + QUOTE ─────────── */
+      gsap.to('#s4-photo-img', {
+        scale: 1.15,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.s4',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1
+        }
+      });
+
+      ScrollTrigger.create({
+        trigger: '.s4',
+        start: 'top 65%',
+        once: true,
+        onEnter: () => {
+          document.querySelectorAll('.s4-counter-num').forEach(el => {
+            const target = parseInt(el.dataset.target, 10);
+            const span = el.querySelector('span');
+            gsap.to({ v: 0 }, {
+              v: target,
+              duration: 1.8,
+              ease: 'power2.out',
+              onUpdate: function () { span.textContent = Math.round(this.targets()[0].v); }
+            });
+          });
+          gsap.to('.s4-quote-inner', {
+            clipPath: 'inset(0 0% 0 0)',
+            duration: 1.4,
+            ease: 'power3.out',
+            delay: 0.4
+          });
+        }
+      });
+
+      /* ─────────── SLIDE 5 — COVERFLOW ─────────── */
+      const cards = document.querySelectorAll('.s5-card');
+      const dots = document.querySelectorAll('.s5-dot');
+      let active = 0;
+      function layoutCoverflow() {
+        cards.forEach((card, i) => {
+          let offset = i - active;
+          if (offset > cards.length / 2) offset -= cards.length;
+          if (offset < -cards.length / 2) offset += cards.length;
+          const abs = Math.abs(offset);
+          const x = offset * (isMobile ? 78 : 320);
+          const rotY = offset * -35;
+          const z = abs === 0 ? 0 : -120;
+          const scale = abs === 0 ? 1 : 0.86;
+          const op = abs > 1 ? 0 : (abs === 0 ? 1 : 0.55);
+          const zIndex = 10 - abs;
+          card.style.transform = `translateX(${x}${isMobile ? 'vw' : 'px'}) translateZ(${z}px) rotateY(${rotY}deg) scale(${scale})`;
+          card.style.opacity = op;
+          card.style.zIndex = zIndex;
+        });
+        dots.forEach((d, i) => d.classList.toggle('active', i === active));
+      }
+      layoutCoverflow();
+      document.getElementById('s5-prev').addEventListener('click', () => {
+        active = (active - 1 + cards.length) % cards.length;
+        layoutCoverflow();
+      });
+      document.getElementById('s5-next').addEventListener('click', () => {
+        active = (active + 1) % cards.length;
+        layoutCoverflow();
+      });
+      dots.forEach(d => d.addEventListener('click', () => {
+        active = parseInt(d.dataset.i, 10);
+        layoutCoverflow();
+      }));
+      // Auto-rotate (only while slide 5 is in view)
+      let s5Auto = null;
+      const startS5Auto = () => {
+        if (s5Auto) return;
+        s5Auto = setInterval(() => {
+          active = (active + 1) % cards.length;
+          layoutCoverflow();
+        }, 5000);
+      };
+      const stopS5Auto = () => { if (s5Auto) { clearInterval(s5Auto); s5Auto = null; } };
+      ScrollTrigger.create({
+        trigger: '.s5', start: 'top bottom', end: 'bottom top',
+        onToggle: self => self.isActive ? startS5Auto() : stopS5Auto()
+      });
+      document.querySelector('.s5-stage').addEventListener('mouseenter', stopS5Auto);
+      document.querySelector('.s5-stage').addEventListener('mouseleave', startS5Auto);
+
+      /* ─────────── SLIDE 6 — PRICE COUNTER + LIST + MAGNETIC CTA ─────────── */
+      ScrollTrigger.create({
+        trigger: '.s6',
+        start: 'top 70%',
+        once: true,
+        onEnter: () => {
+          const priceNum = document.getElementById('s6-price-num');
+          gsap.to({ v: 0 }, {
+            v: 399,
+            duration: 1.8,
+            ease: 'power2.out',
+            onUpdate: function () { priceNum.textContent = Math.round(this.targets()[0].v); }
+          });
+          gsap.to('#s6-list li', {
+            opacity: 1, y: 0,
+            stagger: 0.12,
+            duration: 0.7,
+            ease: 'power2.out',
+            delay: 0.4
+          });
+        }
+      });
+
+      // Magnetic CTA
+      if (!prefersReduced && !isMobile) {
+        const cta = document.getElementById('s6-cta');
+        cta.addEventListener('mousemove', e => {
+          const rect = cta.getBoundingClientRect();
+          const dx = e.clientX - (rect.left + rect.width / 2);
+          const dy = e.clientY - (rect.top + rect.height / 2);
+          cta.style.transform = `translate(${dx * 0.25}px, ${dy * 0.35}px)`;
+        });
+        cta.addEventListener('mouseleave', () => {
+          cta.style.transform = 'translate(0, 0)';
+        });
+      }
+
+      /* ─────────── SLIDE 7 — FINAL HEADLINE REVEAL ─────────── */
+      const finalWords = document.querySelectorAll('#s7-title .word > span');
+      ScrollTrigger.create({
+        trigger: '.s7-final',
+        start: 'top 75%',
+        once: true,
+        onEnter: () => {
+          gsap.to(finalWords, {
+            y: '0%',
+            duration: 1.0,
+            stagger: 0.07,
+            ease: 'power3.out'
+          });
+        }
+      });
+
+      /* ─────────── PROGRESS DOTS ─────────── */
+      const slides = document.querySelectorAll('.slide');
+      const dotsP = document.querySelectorAll('.progress-dot');
+      slides.forEach((slide, i) => {
+        ScrollTrigger.create({
+          trigger: slide,
+          start: 'top 50%',
+          end: 'bottom 50%',
+          onToggle: self => {
+            if (self.isActive) {
+              dotsP.forEach((d, j) => d.classList.toggle('active', j === i));
+              const theme = slide.dataset.theme;
+              dotsP.forEach(d => d.classList.toggle('dark', theme === 'dark'));
+            }
+          }
+        });
+      });
+      dotsP.forEach((d) => {
+        d.addEventListener('click', () => {
+          const idx = parseInt(d.dataset.slide, 10);
+          const target = slides[idx];
+          if (lenis) {
+            lenis.scrollTo(target, { duration: 1.4 });
+          } else {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      /* ─────────── REFRESH ON LOAD ─────────── */
+      window.addEventListener('load', () => {
+        ScrollTrigger.refresh();
+      });
+
+      window.addEventListener('resize', () => {
+        ScrollTrigger.refresh();
+      });
+    })();
+  </script>
+</body>
+</html>
